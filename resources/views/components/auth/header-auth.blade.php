@@ -1,9 +1,7 @@
 <header class="flex justify-between items-center h-16 px-8">
     <div class='flex items-center'>
         <a href='/' class='flex items-center group text-zinc-900 dark:text-white'> 
-            <svg class="w-auto h-10 transition-transform group-hover:scale-110" viewBox="0 0 64 64" fill="currentColor">
-                <path d="M32 7c-8.284 0-15 6.716-15 15s6.716 15 15 15 15-6.716 15-15-6.716-15-15-15zm0 4c6.075 0 11 4.925 11 11s-4.925 11-11 11-11-4.925-11-11 4.925-11 11-11zm0-6c-8.822 0-16 7.178-16 16s7.178 16 16 16 16-7.178 16-16-7.178-16-16-16zm0 2c7.732 0 14 6.268 14 14s-6.268 14-14 14-14-6.268-14-14 6.268-14 14-14zm0-4c-6.617 0-12 5.383-12 12s5.383 12 12 12 12-5.383 12-12-5.383-12-12-12zm0-4c-5.514 0-10 4.486-10 10s4.486 10 10 10 10-4.486 10-10-4.486-10-10-10zm0-4c-4.411 0-8 3.589-8 8s3.589 8 8 8 8-3.589 8-8-3.589-8-8-8z" fill="currentColor"/> ... (line truncated to 2000 chars)
-            </svg>
+            <img src='{{ asset('images/icons/icon.png') }}' alt='{{ config('app.name') }}' class='logo-img h-10 w-auto transition-transform group-hover:scale-110' loading='lazy' width='64' height='64'>
             <h1 class='ml-3 text-3xl font-black tracking-tighter'>{{ config('app.name') }}</h1>
         </a>
     </div>
@@ -28,6 +26,16 @@
         @endif
     </div>
 </header>
+
+<style>
+    .logo-img {
+        filter: invert(0);
+        transition: filter 0.2s ease;
+    }
+    [data-theme="light"] .logo-img {
+        filter: invert(1) grayscale(1) contrast(1.5);
+    }
+</style>
 
 @push('scripts')
 <script>
