@@ -160,7 +160,9 @@
             if (openBtn) {
                 openBtn.addEventListener('click', (e) => {
                     e.preventDefault();
-                    window.openModal_create_post_modal();
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    document.body.style.overflow = 'hidden';
                 });
             }
 

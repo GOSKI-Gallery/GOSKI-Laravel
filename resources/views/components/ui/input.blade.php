@@ -31,7 +31,7 @@ $isTextarea = $type === 'textarea';
         @if ($icon && !$isTextarea)
             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                 <svg class="w-4 h-4 text-zinc-400 group-focus-within:text-zinc-600 dark:group-focus-within:text-zinc-300 transition-colors" viewBox="0 0 24 24" fill="none">
-                    {{ $icon }}
+                    <path d="{{ $icon }}" fill="currentColor"/>
                 </svg>
             </div>
         @endif
