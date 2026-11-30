@@ -70,6 +70,36 @@ class AuthControllerTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
+    public function test_authenticate_ignores_malformed_url_intended_in_session(): void
+    {
+        $user = User::factory()->create(['role' => 'user']);
+        $accessToken = 'regular-access-token';
+
+        Http::fake([
+            "{$this->supabaseUrl}/auth/v1/token*" => Http::response([
+                'access_token' => $accessToken,
+                'token_type' => 'bearer',
+            ], 200),
+            "{$this->supabaseUrl}/auth/v1/user" => Http::response([
+                'id' => $user->id,
+            ], 200),
+            "{$this->supabaseUrl}/*" => Http::response([], 200),
+        ]);
+
+        // Simula URL anterior armazenada na sessão com aspas (o cenário do bug %22)
+        $this->app['session']->put('url.intended', '"https://goski.carlosgoulart.stream/login"');
+
+        $response = $this->post('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ]);
+
+        // Nunca deve redirecionar para a URL malformada com aspas
+        $response->assertRedirect('/feed');
+        $response->assertSessionMissing('url.intended');
+        $this->assertAuthenticatedAs($user);
+    }
+
     public function test_authenticate_with_invalid_credentials_returns_error(): void
     {
         Http::fake([

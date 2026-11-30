@@ -44,7 +44,7 @@ class AuthController extends Controller
                 return redirect()->route('admin.dashboard');
             }
 
-            return redirect()->intended('feed');
+            return redirect()->route('feed');
         }
 
         return back()->withErrors([
