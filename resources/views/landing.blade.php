@@ -44,6 +44,15 @@
                 </div>
             </section>
 
+            @if(request()->routeIs('login'))
+                <!-- Screen de login: formulário quando acessado via /login -->
+                <section class="py-24 px-4 bg-[var(--bg-surface)]">
+                    <div class="max-w-sm mx-auto">
+                        <x-auth.login-form />
+                    </div>
+                </section>
+            @endif
+
             <!-- Screen 2: Uma seção, dealt moment (type-led) -->
             <section class="py-24 px-4 bg-[var(--bg-surface)]">
                 <div class="max-w-4xl mx-auto">
