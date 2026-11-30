@@ -15,20 +15,29 @@
                 <div class="max-w-2xl">
                     <h1 class="font-black text-5xl md:text-7xl leading-[0.95] tracking-tighter text-zinc-900 dark:text-white mb-6">
                         Acompanhe as<br>
-                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-[#FF0000] via-[#AF054D] to-[#1B0EDB]">
+                        <span class="text-[#6B2FA0] dark:text-[#8B5CF6] font-black">
                             expressões do mundo.
                         </span>
                     </h1>
                     <p class="text-lg md:text-xl text-zinc-600 dark:text-zinc-400 mb-10 max-w-lg mx-auto">
                         Uma rede social para criar, conectar e compartilhar o que importa de verdade, sem ruído.
                     </p>
-                    <x-ui.button
-                        href="/register"
-                        variant="primary"
-                        size="lg"
-                        class="w-full md:w-auto">
-                        Começar grátis
-                    </x-ui.button>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center w-full">
+                        <x-ui.button
+                            href="/register"
+                            variant="primary"
+                            size="lg"
+                            class="w-full sm:w-auto">
+                            Começar grátis
+                        </x-ui.button>
+                        <x-ui.button
+                            href="/login"
+                            variant="outline"
+                            size="lg"
+                            class="w-full sm:w-auto">
+                            Entrar
+                        </x-ui.button>
+                    </div>
                 </div>
             </section>
 
