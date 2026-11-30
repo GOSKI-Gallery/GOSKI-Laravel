@@ -11,12 +11,12 @@ class AuthControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_login_returns_landing_view(): void
+    public function test_login_returns_login_view(): void
     {
         $response = $this->get('/login');
 
         $response->assertStatus(200);
-        $response->assertViewIs('landing');
+        $response->assertViewIs('auth.login');
     }
 
     public function test_authenticate_with_valid_credentials_logs_in_admin_user(): void

@@ -39,6 +39,7 @@ class AuthController extends Controller
         if ($user) {
             Auth::login($user);
             $request->session()->regenerate();
+            $request->session()->forget('url.intended');
 
             if (isset($user->role) && $user->role === 'admin') {
                 return redirect()->route('admin.dashboard');
