@@ -32,7 +32,7 @@ $sizeClasses = $sizes[$size] ?? $sizes['md'];
 
 $tag = $href ? 'a' : 'button';
 
-$hrefAttr = $href ? 'href="' . e($href) . '"' : '';
+$hrefAttr = $href ? 'href="' . e(str_replace(['"', "'", '&quot;', '&apos;'], '', $href)) . '"' : '';
 $typeAttr = !$href ? 'type="' . e($type) . '"' : '';
 
 $disabledAttr = $disabled ? 'disabled' : '';
