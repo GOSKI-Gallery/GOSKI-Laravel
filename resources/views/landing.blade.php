@@ -103,14 +103,11 @@
             <!-- Screen 3: CTA secundária, dealt moment (photo-led placeholder) -->
             <section class="py-24 px-4 bg-zinc-950 dark:bg-zinc-950">
                 <div class="max-w-3xl mx-auto text-center">
-                    <h2 class="text-3xl font-bold text-zinc-50 dark:text-zinc-100 mb-6">
+                    <h2 class="text-3xl font-bold text-zinc-900 dark:text-zinc-100 mb-6">
                         Pronto para começar?
                     </h2>
-                    <p class="text-zinc-400 dark:text-zinc-300 mb-10 max-w-lg mx-auto text-sm">
-                        Junte-se a milhares de pessoas que já estão expressando o mundo do seu jeito.
-                    </p>
                     <x-ui.button
-                        href="/register"
+                        href="{{ route('register.form') }}"
                         variant="outline"
                         size="lg">
                         Criar minha conta
