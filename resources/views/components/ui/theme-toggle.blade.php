@@ -1,8 +1,8 @@
 @props([
     'id' => 'theme-toggle',
     'class' => '',
-    'sunClass' => 'text-amber-400',
-    'moonClass' => 'text-zinc-900 dark:text-zinc-100',
+    'sunClass' => 'text-zinc-300 dark:text-zinc-100',
+    'moonClass' => 'text-zinc-500 dark:text-zinc-200',
 ])
 
 <x-ui.button

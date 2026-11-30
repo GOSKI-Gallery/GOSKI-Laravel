@@ -10,20 +10,20 @@
 ])
 
 <div id="{{ $id }}"
-     class="fixed inset-0 z-100 hidden items-center justify-center bg-[var(--bg-overlay)] p-4 backdrop-blur-sm transition-opacity {{ $overlayClass }}"
+     class="fixed inset-0 z-100 hidden items-center justify-center bg-[var(--bg-overlay)] p-4 backdrop-blur-sm transition-opacity duration-200 {{ $overlayClass }}"
      {{ $closable ? 'data-modal' : '' }}>
 
-    <div class="relative w-full max-w-lg transform overflow-hidden rounded-2xl border border-gray-100 dark:border-gray-700 bg-[var(--bg-card)] shadow-2xl transition-all {{ $contentClass }}">
+    <div class="relative w-full max-w-lg transform overflow-hidden rounded-2xl border border-zinc-800 dark:border-zinc-700 bg-[var(--bg-card)] shadow-2xl transition-all duration-200 {{ $contentClass }}">
 
         @if ($title || $showCloseButton)
-            <div class="flex items-center justify-between border-b border-gray-50 dark:border-gray-700 bg-[var(--bg-surface)] px-6 py-4">
+            <div class="flex items-center justify-between border-b border-zinc-800 dark:border-zinc-700 bg-[var(--bg-surface)] px-6 py-4">
                 @if ($title)
                     <h2 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">{{ $title }}</h2>
                 @endif
 
                 @if ($showCloseButton)
                     <button id="close-{{ $id }}"
-                            class="cursor-pointer p-1 text-gray-400 dark:text-gray-500 transition-colors hover:text-gray-600 dark:hover:text-gray-300"
+                            class="cursor-pointer p-1 text-zinc-400 dark:text-zinc-500 transition-colors hover:text-zinc-300 dark:hover:text-zinc-100"
                             aria-label="{{ $closeLabel }}">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />

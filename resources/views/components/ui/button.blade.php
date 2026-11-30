@@ -10,7 +10,7 @@
 ])
 
 <?php
-$base = 'rounded-xl font-bold transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
+$base = 'rounded-xl font-bold transition-all active:scale-[0.96] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
 
 $variants = [
     'primary'   => 'bg-zinc-900 dark:bg-zinc-950 text-white shadow-lg shadow-zinc-200 dark:shadow-none hover:bg-zinc-600 hover:shadow-zinc-100',
