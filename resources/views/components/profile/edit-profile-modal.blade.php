@@ -4,18 +4,18 @@
     class="fixed inset-0 z-100 hidden items-center justify-center bg-[var(--bg-overlay)] p-4 backdrop-blur-sm">
 
     <div
-        class="w-full max-w-lg transform overflow-hidden rounded-2xl border border-gray-100 dark:border-gray-700 bg-white shadow-2xl transition-all">
+        class="w-full max-w-lg transform overflow-hidden rounded-2xl border border-zinc-800 dark:border-zinc-700 bg-[var(--bg-card)] shadow-2xl transition-all">
 
-        <div class="flex items-center justify-between bg-white dark:bg-zinc-950 px-6 py-4">
-            <h2 class="text-xl font-bold tracking-tight text-gray-500 dark:text-white">Editar perfil</h2>
-            <button id="close-edit-profile-modal-x" class="cursor-pointer p-1 text-gray-400 transition-colors hover:text-gray-600">
+        <div class="flex items-center justify-between bg-[var(--bg-surface)] dark:bg-zinc-950 px-6 py-4">
+            <h2 class="text-xl font-bold tracking-tight text-zinc-500 dark:text-zinc-300">Editar perfil</h2>
+            <button id="close-edit-profile-modal-x" class="cursor-pointer p-1 text-zinc-400 dark:text-zinc-500 transition-colors hover:text-zinc-300 dark:hover:text-zinc-100">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
         </div>
 
-        <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data" class="bg-white dark:bg-zinc-950 p-6">
+        <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data" class="bg-[var(--bg-card)] dark:bg-zinc-950 p-6">
             @csrf
             @method('PUT')
 
@@ -32,7 +32,7 @@
 
             <div class="flex items-center justify-end gap-3 pt-2">
                 <button type="button" id="close-edit-profile-modal-btn"
-                    class="cursor-pointer px-6 py-2.5 text-sm font-bold text-gray-500 transition-colors hover:text-zinc-900">
+                    class="cursor-pointer px-6 py-2.5 text-sm font-bold text-zinc-500 dark:text-zinc-400 transition-colors hover:text-zinc-100 dark:hover:text-zinc-300">
                     Cancelar
                 </button>
                 <button type="submit"
