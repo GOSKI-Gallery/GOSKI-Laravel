@@ -12,7 +12,7 @@ class AuthController extends Controller
 {
     public function login()
     {
-        return view('landing');
+        return view('auth.login');
     }
 
     public function authenticate(Request $request, SupabaseAuthService $supabase)
