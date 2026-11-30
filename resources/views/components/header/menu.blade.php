@@ -16,17 +16,17 @@
                 <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
             </svg>
         </div>
-        <svg viewBox="0 0 20 20" class="w-4 h-4 text-gray-900 dark:text-white">
+        <svg viewBox="0 0 20 20" class="w-4 h-4 text-zinc-900 dark:text-white">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" fill="currentColor"/>
         </svg>
     </button>
 
-    <el-menu anchor="bottom end" popover class="bg-white dark:bg-zinc-900 shadow-lg rounded-md border border-zinc-200 dark:border-zinc-700 w-56">
+    <el-menu anchor="bottom end" popover class="bg-[var(--bg-card)] dark:bg-zinc-950 shadow-lg rounded-md border border-zinc-800 dark:border-zinc-700 w-56">
         <div class="py-1">
             @if(isset(Auth::user()->role) && Auth::user()->role === 'admin')
                 <a href="/admin"
                     class="flex items-center justify-between focus:bg-zinc-100 dark:focus:bg-zinc-800 px-5 py-3 focus:outline-hidden text-zinc-700 dark:text-zinc-300 focus:text-zinc-900 dark:focus:text-white">
-                    <span class="text-sm font-bold text-black dark:text-white">Dashboard</span>
+                    <span class="text-sm font-bold text-zinc-900 dark:text-white">Dashboard</span>
                     <svg class="w-5 h-5 text-zinc-400 dark:text-zinc-500" viewBox="0 0 24 24" fill="none">
                         <path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" fill="currentColor"/>
                     </svg>
@@ -34,7 +34,7 @@
             @else
                 <a href="/profile"
                     class="flex items-center justify-between focus:bg-zinc-100 dark:focus:bg-zinc-800 px-5 py-3 focus:outline-hidden text-zinc-700 dark:text-zinc-300 focus:text-zinc-900 dark:focus:text-white">
-                    <span class="text-sm font-bold text-black dark:text-white">Meu perfil</span>
+                    <span class="text-sm font-bold text-zinc-900 dark:text-white">Meu perfil</span>
                     <svg class="w-5 h-5 text-zinc-500 dark:text-zinc-400" viewBox="0 0 24 24" fill="none">
                         <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
                     </svg>
@@ -44,8 +44,8 @@
             <button id="theme-toggle-menu"
                 class="flex items-center justify-between focus:bg-zinc-100 dark:focus:bg-zinc-800 px-5 py-3 focus:outline-hidden w-full cursor-pointer"
                 aria-label="Alternar tema">
-                <span class="text-sm font-bold text-black dark:text-white theme-label">Modo escuro</span>
-                <svg class="sun-icon w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+                <span class="text-sm font-bold text-zinc-900 dark:text-white theme-label">Modo escuro</span>
+                <svg class="sun-icon w-5 h-5 text-zinc-300 dark:text-zinc-100" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.8C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,6.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.62,16.22 18.04,15.5C18.46,14.77 18.73,14 18.87,13.21L20.64,17M12,22L9.59,18.56C10.33,18.83 11.14,19 12,19C12.82,19 13.63,18.83 14.37,18.56L12,22Z"/>
                 </svg>
                 <svg class="moon-icon hidden w-5 h-5 text-zinc-900" viewBox="0 0 24 24" fill="currentColor">
