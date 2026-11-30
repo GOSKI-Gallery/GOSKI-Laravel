@@ -28,7 +28,7 @@
                             variant="primary"
                             size="lg"
                             class="w-full sm:w-auto">
-                            Começar grátis
+                            Cadastre-se
                         </x-ui.button>
                         <x-ui.button
                             href="/login"
