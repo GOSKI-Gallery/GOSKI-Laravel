@@ -38,20 +38,7 @@
                             Entrar
                         </x-ui.button>
                     </div>
-                    <p class="mt-6 text-sm text-zinc-500 dark:text-zinc-400 text-center">
-                        <a href="{{ route('login') }}" class="text-[#6B2FA0] dark:text-[#8B5CF6] font-bold hover:underline">Faça seu login</a>
-                    </p>
-                </div>
             </section>
-
-            @if(request()->routeIs('login'))
-                <!-- Screen de login: formulário quando acessado via /login -->
-                <section class="py-24 px-4 bg-[var(--bg-surface)]">
-                    <div class="max-w-sm mx-auto">
-                        <x-auth.login-form />
-                    </div>
-                </section>
-            @endif
 
             <!-- Screen 2: Uma seção, dealt moment (type-led) -->
             <section class="py-24 px-4 bg-[var(--bg-surface)]">
