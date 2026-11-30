@@ -2,7 +2,7 @@
 
 @forelse ($comments as $comment)
     <div class="flex gap-3" data-comment-id="{{ $comment['id'] }}">
-        <div class="w-8 h-8 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-700 flex-shrink-0">
+        <div class="w-8 h-8 rounded-full overflow-hidden bg-zinc-800 dark:bg-zinc-700 flex-shrink-0">
             <img src="{{ $comment['users']['profile_photo_url'] ?? '' }}" alt=""
                 class="w-full h-full object-cover"
                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">

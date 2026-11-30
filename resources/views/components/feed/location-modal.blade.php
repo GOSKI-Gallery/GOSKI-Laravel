@@ -2,9 +2,9 @@
     class="fixed inset-0 z-100 hidden items-center justify-center bg-[var(--bg-overlay)] p-4 backdrop-blur-sm">
 
     <div
-        class="w-full max-w-2xl transform overflow-hidden rounded-2xl border border-gray-100 dark:border-gray-700 bg-[var(--bg-card)] shadow-2xl transition-all">
+        class="w-full max-w-2xl transform overflow-hidden rounded-2xl border border-zinc-800 dark:border-zinc-700 bg-[var(--bg-card)] shadow-2xl transition-all">
 
-        <div class="flex items-center justify-between border-b border-gray-50 dark:border-gray-700 bg-[var(--bg-surface)] px-6 py-4">
+        <div class="flex items-center justify-between border-b border-zinc-800 dark:border-zinc-700 bg-[var(--bg-surface)] px-6 py-4">
             <h2 class="text-sm font-black uppercase tracking-tight text-zinc-900 dark:text-white">Localização</h2>
             <button type="button" id="location-modal-close"
                 class="cursor-pointer p-1 text-zinc-400 dark:text-zinc-500 transition-colors hover:text-zinc-600 dark:hover:text-zinc-300">
@@ -111,7 +111,7 @@
 
                 const pinsHtml = pins.map(p => {
                     const safeSrc = escapeHtml(p.image_url ?? '');
-                    return '<div class="absolute w-14 h-14 rounded-lg overflow-hidden border-2 border-white dark:border-zinc-900 shadow-xl bg-zinc-200 dark:bg-zinc-800 pointer-events-none" style="left:' + (p.left - 28) + 'px;top:' + (p.top - 56) + 'px">' +
+                    return '<div class="absolute w-14 h-14 rounded-lg overflow-hidden border-2 border-white dark:border-zinc-950 shadow-xl bg-zinc-800 dark:bg-zinc-700 pointer-events-none" style="left:' + (p.left - 28) + 'px;top:' + (p.top - 56) + 'px">' +
                         '<img src="' + safeSrc + '" alt="" class="w-full h-full object-cover" loading="lazy" width="56" height="56" onerror="this.style.display=\'none\'"/></div>';
                 }).join('');
 
@@ -122,7 +122,7 @@
                             '<svg class="w-5 h-5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="currentColor">' +
                                 '<path d="' + PIN_PATH + '"/></svg></div></div>' +
                     pinsHtml +
-                    '<div class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-white/80 dark:bg-zinc-950/70 text-[10px] leading-tight text-zinc-700 dark:text-zinc-300 pointer-events-none">' +
+                    '<div class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-white/80 dark:bg-zinc-900/70 text-[10px] leading-tight text-zinc-700 dark:text-zinc-300 pointer-events-none">' +
                         escapeHtml(map.attribution) +
                     '</div>';
 
