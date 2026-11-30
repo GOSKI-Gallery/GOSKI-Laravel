@@ -12,7 +12,7 @@ class AuthController extends Controller
 {
     public function login()
     {
-        return view('landing');
+        return view('auth.login');
     }
 
     public function authenticate(Request $request, SupabaseAuthService $supabase)
@@ -39,12 +39,13 @@ class AuthController extends Controller
         if ($user) {
             Auth::login($user);
             $request->session()->regenerate();
+            $request->session()->forget('url.intended');
 
             if (isset($user->role) && $user->role === 'admin') {
                 return redirect()->route('admin.dashboard');
             }
 
-            return redirect()->intended('feed');
+            return redirect()->route('feed');
         }
 
         return back()->withErrors([
