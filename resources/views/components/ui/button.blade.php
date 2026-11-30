@@ -7,6 +7,7 @@
     'loading' => false,
     'class' => '',
     'href' => null,
+    'id' => null,
 ])
 
 <?php
@@ -36,6 +37,7 @@ $typeAttr = !$href ? 'type="' . e($type) . '"' : '';
 
 $disabledAttr = $disabled ? 'disabled' : '';
 $loadingAttr = $loading ? 'disabled' : '';
+$idAttr = $id ? 'id="' . e($id) . '"' : '';
 ?>
 
 <{{ $tag }}
@@ -43,6 +45,7 @@ $loadingAttr = $loading ? 'disabled' : '';
     {{ $typeAttr }}
     {{ $disabledAttr }}
     {{ $loadingAttr }}
+    {{ $idAttr }}
     class="{{ $base }} {{ $variantClasses }} {{ $sizeClasses }} {{ $class }}">
     @if ($loading)
         <svg class="animate-spin h-4 w-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
