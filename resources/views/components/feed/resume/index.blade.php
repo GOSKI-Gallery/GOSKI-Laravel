@@ -1,6 +1,6 @@
 @props(['userPosts' => [], 'followersCount' => 0, 'followingCount' => 0])
 
-<div class='flex flex-col bg-white dark:bg-zinc-950 rounded-2xl p-6 shadow-sm'>
+<div class='flex flex-col bg-[var(--bg-card)] dark:bg-zinc-950 rounded-2xl p-6 shadow-sm border border-zinc-800 dark:border-zinc-700'>
     <div class='flex flex-row justify-between items-center mb-6'>
         <a href="{{ route('profile') }}" class='flex justify-start items-center gap-3'>
             <div class="w-12 h-12 rounded-full overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">

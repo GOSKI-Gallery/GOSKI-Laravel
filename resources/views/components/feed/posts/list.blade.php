@@ -3,7 +3,7 @@
 @foreach ($posts as $post)
     @if (!empty($post['users']))
         <article
-            class="w-full mb-8 bg-white dark:bg-zinc-950 rounded-2xl p-4 shadow-sm">
+            class="w-full mb-8 bg-[var(--bg-card)] dark:bg-zinc-950 rounded-2xl p-4 shadow-sm border border-zinc-800 dark:border-zinc-700">
 
             <div class="flex items-center justify-between px-5 mb-3">
                 <div class="flex items-center">
@@ -46,7 +46,7 @@
                     <form action="{{ route('user.follow', $post['users']['id']) }}" method="POST" class="follow-form" data-follow-form>
                         @csrf
                         <button type="submit"
-                            class="follow-btn bg-zinc-900 text-white px-6 py-2 rounded-lg text-sm font-bold transition-all active:scale-95 cursor-pointer"
+                            class="follow-btn bg-zinc-900 dark:bg-zinc-950 text-white px-6 py-2 rounded-lg text-sm font-bold transition-all active:scale-95 cursor-pointer"
                             data-user-id="{{ $post['users']['id'] }}"
                             data-following="{{ $post['is_followed_by_user'] ?? false ? '1' : '0' }}">
                             {{ ($post['is_followed_by_user'] ?? false) ? 'Seguindo' : 'Seguir' }}
