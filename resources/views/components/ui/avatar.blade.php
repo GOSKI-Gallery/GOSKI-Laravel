@@ -18,11 +18,11 @@ $fallbackSvg = '<svg class="w-full h-full text-zinc-400 dark:text-zinc-500" view
     @if ($hasSrc)
         <img src="{{ $src }}"
              alt="{{ $alt }}"
-             class="{{ $size }} rounded-full object-cover {{ $ring ? 'border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800' : '' }}"
+             class="{{ $size }} rounded-full object-cover {{ $ring ? 'border border-zinc-800 dark:border-zinc-600 bg-zinc-800 dark:bg-zinc-700' : '' }}"
              loading="lazy"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
     @else
-        <div class="{{ $size }} rounded-full {{ $ring ? 'border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800' : '' }} flex items-center justify-center">
+        <div class="{{ $size }} rounded-full {{ $ring ? 'border border-zinc-800 dark:border-zinc-600 bg-zinc-800 dark:bg-zinc-700' : '' }} flex items-center justify-center">
             {{ $fallbackSvg }}
         </div>
     @endif
