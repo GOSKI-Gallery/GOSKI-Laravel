@@ -30,7 +30,7 @@
                 <div class="flex gap-2">
                     @if ($isOwnProfile)
                         <button type="button" id="open-edit-profile-modal-btn"
-                            class="bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-700 px-5 py-1.5 rounded-lg text-xs font-black transition-all active:scale-95 cursor-pointer shadow-sm">
+                            class="bg-zinc-100 dark:bg-zinc-950 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-700 px-5 py-1.5 rounded-lg text-xs font-black transition-all active:scale-95 cursor-pointer shadow-sm">
                             Editar perfil
                         </button>
                     @else

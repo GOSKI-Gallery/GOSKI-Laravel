@@ -15,8 +15,7 @@
                 <div class="pb-6 font-black text-6xl text-start leading-[0.9] tracking-tighter text-zinc-900 dark:text-white">
                     <h2>Crie sua conta e se</h2>
                     <p>
-                        <span
-                            class="bg-clip-text text-transparent bg-gradient-to-r from-[#FF0000] via-[#AF054D] to-[#1B0EDB]">
+                        <span class="text-[#6B2FA0] dark:text-[#8B5CF6] font-black">
                             expresse.
                         </span>
                     </p>
