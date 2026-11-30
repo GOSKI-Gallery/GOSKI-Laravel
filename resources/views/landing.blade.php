@@ -13,7 +13,7 @@
             <!-- Screen 1: Hero sozinho, data-enter, uma ação principal -->
             <section class="hero flex flex-col items-center justify-center min-h-screen w-full px-4 py-24 text-center" data-enter>
                 <div class="max-w-2xl">
-                    <h1 class="font-black text-5xl md:text-7xl leading-[0.95] tracking-tighter text-zinc-900 dark:text-white mb-6">
+                    <h1 class="font-black text-6xl md:text-8xl leading-[0.95] tracking-tighter text-zinc-900 dark:text-white mb-6">
                         Acompanhe as<br>
                         <span class="text-[#6B2FA0] dark:text-[#8B5CF6] font-black">
                             expressões do mundo.
