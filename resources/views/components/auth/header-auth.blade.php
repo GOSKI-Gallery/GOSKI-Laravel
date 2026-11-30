@@ -11,14 +11,14 @@
 
         @if(request()->routeIs('landingPage'))
             <x-ui.button
-                href="/register"
+                href="{{ route('register.form') }}"
                 variant="outline"
                 size="sm">
                 Entrar
             </x-ui.button>
         @elseif(request()->is('register'))
             <x-ui.button
-                href="/"
+                href="{{ route('landingPage') }}"
                 variant="outline"
                 size="sm">
                 Faça seu login
