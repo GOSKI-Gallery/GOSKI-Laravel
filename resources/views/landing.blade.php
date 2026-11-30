@@ -122,3 +122,4 @@
         @stack('scripts')
     </body>
 </html>
+<!-- CI re-run trigger -->
