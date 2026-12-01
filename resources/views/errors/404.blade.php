@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.public', ['authHeader' => true])
 
 @section('content')
 <div class="flex flex-1 flex-col items-center justify-center px-4 h-100%">

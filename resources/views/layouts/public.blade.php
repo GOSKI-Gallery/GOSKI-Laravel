@@ -5,7 +5,16 @@
 
     <body class='min-h-screen flex flex-col bg-[var(--bg-body)]'>
         <x-ui.flash-message />
-        <x-header />
+
+        @php
+            $useAuthHeader = $authHeader ?? false;
+        @endphp
+
+        @if ($useAuthHeader)
+            <x-auth.header-auth />
+        @else
+            <x-header />
+        @endif
 
         @auth
             <x-create-post-modal />
