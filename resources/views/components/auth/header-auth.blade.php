@@ -35,6 +35,9 @@
     [data-theme="light"] .logo-img {
         filter: invert(1) grayscale(1) contrast(1.5);
     }
+    [data-theme="dark"] .logo-img {
+        filter: invert(1) grayscale(1) contrast(1.5);
+    }
 </style>
 
 @push('scripts')
