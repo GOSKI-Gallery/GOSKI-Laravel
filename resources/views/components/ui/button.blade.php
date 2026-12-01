@@ -33,11 +33,11 @@ $sizeClasses = $sizes[$size] ?? $sizes['md'];
 $tag = $href ? 'a' : 'button';
 
 $hrefAttr = $href ? 'href="' . e(str_replace(['"', "'", '&quot;', '&apos;'], '', $href)) . '"' : '';
-$typeAttr = !$href ? 'type="' . e($type) . '"' : '';
+$typeAttr = !$href ? 'type="' . e(str_replace(['"', "'", '&quot;', '&apos;'], '', $type)) . '"' : '';
 
 $disabledAttr = $disabled ? 'disabled' : '';
 $loadingAttr = $loading ? 'disabled' : '';
-$idAttr = $id ? 'id="' . e($id) . '"' : '';
+$idAttr = $id ? 'id="' . e(str_replace(['"', "'", '&quot;', '&apos;'], '', $id)) . '"' : '';
 ?>
 
 <{{ $tag }}
