@@ -3,12 +3,12 @@
 @foreach ($posts as $post)
     @if (!empty($post['users']))
         <article
-            class="w-full mb-8 bg-[var(--bg-card)] dark:bg-zinc-950 rounded-2xl p-4 shadow-sm border border-zinc-800 dark:border-zinc-700">
+            class="w-full mb-8 bg-[var(--bg-card)] rounded-2xl p-4 shadow-sm border border-[var(--border-color)]">
 
             <div class="flex items-center justify-between px-5 mb-3">
                 <div class="flex items-center">
                     <a href="{{ route('profile.show', $post['users']['id']) }}" class="flex items-center">
-                        <div class="w-10 h-10 rounded-full overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-full overflow-hidden border border-[var(--border-color)] bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
                             <img src="{{ $post['users']['profile_photo_url'] ?? '' }}"
                                 alt="Profile"
                                 class="w-full h-full object-cover"
@@ -21,7 +21,7 @@
                             </svg>
                         </div>
                         <div class="ml-3">
-                            <p class="text-[var(--text-primary)] dark:text-[var(--text-inverse)] font-bold text-lg">
+                            <p class="text-[var(--text-primary)] font-bold text-lg">
                                 {{ $post['users']['username'] }}
                             </p>
                         </div>
@@ -46,7 +46,7 @@
                     <form action="{{ route('user.follow', $post['users']['id']) }}" method="POST" class="follow-form" data-follow-form>
                         @csrf
                         <button type="submit"
-                            class="follow-btn bg-accent text-[var(--text-inverse)] px-6 py-2 rounded-lg text-sm font-bold transition-all active:scale-95 cursor-pointer"
+                            class="follow-btn bg-accent text-[var(--text-on-accent)] px-6 py-2 rounded-lg text-sm font-bold transition-all active:scale-95 cursor-pointer"
                             data-user-id="{{ $post['users']['id'] }}"
                             data-following="{{ $post['is_followed_by_user'] ?? false ? '1' : '0' }}">
                             {{ ($post['is_followed_by_user'] ?? false) ? 'Seguindo' : 'Seguir' }}
@@ -55,7 +55,7 @@
                 @endif
             </div>
 
-            <div class="w-full aspect-square bg-zinc-900 dark:bg-zinc-800 overflow-hidden rounded-xl">
+            <div class="w-full aspect-square bg-zinc-100 dark:bg-zinc-800 overflow-hidden rounded-xl">
                 <img src="{{ $post['image_url'] ?? '' }}" alt="Conteúdo do post"
                     class="w-full h-full object-cover"
                     loading="lazy"
@@ -67,7 +67,7 @@
                 <div class="mt-2">
                     <p class="text-[var(--text-secondary)] dark:text-[var(--text-primary)] leading-5">
                         <a href="{{ route('profile.show', $post['users']['id']) }}"
-                            class="font-bold text-[var(--text-primary)] dark:text-[var(--text-inverse)] hover:underline">{{ $post['users']['username'] }}</a>
+                            class="font-bold text-[var(--text-primary)] hover:underline">{{ $post['users']['username'] }}</a>
                         <span class="text-[var(--text-muted)] dark:text-[var(--text-secondary)]">{{ $post['description'] }}</span>
                     </p>
                 </div>

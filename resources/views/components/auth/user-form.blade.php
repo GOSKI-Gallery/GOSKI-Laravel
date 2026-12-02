@@ -25,12 +25,12 @@
 @if ($showAvatar)
     <div class="mb-6">
         <div id="upload-area-edit"
-            class="group relative flex h-80 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 transition-all hover:border-black/50 hover:bg-zinc-100/30">
+            class="group relative flex h-80 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-[var(--border-color)] bg-zinc-50 dark:bg-zinc-800 transition-all hover:border-accent/50 hover:bg-zinc-100/30">
 
             <div class="{{ isset($user['profile_photo_url']) ? 'hidden' : '' }} p-4 text-center transition-transform group-hover:scale-105"
                 id="upload-placeholder-edit">
                 <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-700 shadow-sm">
-                    <svg class="h-7 w-7 text-[var(--text-primary)] dark:text-[var(--text-inverse)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="h-7 w-7 text-[var(--text-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                             d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>

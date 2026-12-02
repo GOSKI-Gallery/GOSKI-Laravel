@@ -7,7 +7,7 @@
 @section('content')
 <div class="w-full">
     <div class="flex items-center justify-between mb-6">
-        <h2 class="text-lg font-black uppercase tracking-tight text-[var(--text-primary)] dark:text-[var(--text-inverse)]">Usuários</h2>
+        <h2 class="text-lg font-black uppercase tracking-tight text-[var(--text-primary)]">Usuários</h2>
         <span class="text-xs font-bold text-[var(--text-muted)] dark:text-[var(--text-secondary)]">Total: {{ $users->total() }}</span>
     </div>
 

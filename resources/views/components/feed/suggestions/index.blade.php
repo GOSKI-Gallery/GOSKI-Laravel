@@ -9,7 +9,7 @@
     @forelse ($suggestedUsers as $suggested)
         <div class='flex flex-row justify-between items-center group'>
             <a href='{{ route('profile.show', $suggested->id) }}' class='flex justify-start items-center gap-3'>
-                <div class="w-9 h-9 rounded-full overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
+                <div class="w-9 h-9 rounded-full overflow-hidden border border-[var(--border-color)] bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
                     <img src='{{ $suggested->profile_photo_url ?? '' }}'
                          alt='Profile Picture'
                          class='w-full h-full object-cover'
@@ -20,14 +20,14 @@
                 </div>
 
                 <div>
-                    <h4 class='text-sm font-bold text-[var(--text-primary)] dark:text-[var(--text-inverse)] tracking-tight leading-none'>{{ $suggested->username }}</h4>
+                    <h4 class='text-sm font-bold text-[var(--text-primary)] tracking-tight leading-none'>{{ $suggested->username }}</h4>
                 </div>
             </a>
 
             <form action="{{ route('user.follow', $suggested->id) }}" method="POST" class="follow-form" data-follow-form>
                 @csrf
                 <button type="submit"
-                    class="follow-btn bg-accent text-[var(--text-inverse)] px-6 py-2 rounded-lg font-black text-[10px] uppercase tracking-tighter transition-all active:scale-95 cursor-pointer shadow-sm"
+                    class="follow-btn bg-accent text-[var(--text-on-accent)] px-6 py-2 rounded-lg font-black text-[10px] uppercase tracking-tighter transition-all active:scale-95 cursor-pointer shadow-sm"
                     data-user-id="{{ $suggested->id }}"
                     data-following="0">
                     Seguir

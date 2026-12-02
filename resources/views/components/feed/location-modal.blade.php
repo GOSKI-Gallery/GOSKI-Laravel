@@ -2,10 +2,10 @@
     class="fixed inset-0 z-100 hidden items-center justify-center bg-[var(--bg-overlay)] p-4 backdrop-blur-sm">
 
     <div
-        class="w-full max-w-2xl transform overflow-hidden rounded-2xl border border-zinc-800 dark:border-zinc-700 bg-[var(--bg-card)] shadow-2xl transition-all">
+        class="w-full max-w-2xl transform overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] shadow-2xl transition-all">
 
-        <div class="flex items-center justify-between border-b border-zinc-800 dark:border-zinc-700 bg-[var(--bg-surface)] px-6 py-4">
-            <h2 class="text-sm font-black uppercase tracking-tight text-[var(--text-primary)] dark:text-[var(--text-inverse)]">Localização</h2>
+        <div class="flex items-center justify-between border-b border-[var(--border-color)] bg-[var(--bg-surface)] px-6 py-4">
+            <h2 class="text-sm font-black uppercase tracking-tight text-[var(--text-primary)]">Localização</h2>
             <button type="button" id="location-modal-close"
                 class="cursor-pointer p-1 text-[var(--text-muted)] dark:text-[var(--text-secondary)] transition-colors hover:text-[var(--text-secondary)] dark:hover:text-[var(--text-primary)]">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -111,14 +111,14 @@
 
                 const pinsHtml = pins.map(p => {
                     const safeSrc = escapeHtml(p.image_url ?? '');
-                    return '<div class="absolute w-14 h-14 rounded-lg overflow-hidden border-2 border-white dark:border-zinc-950 shadow-xl bg-zinc-800 dark:bg-zinc-700 pointer-events-none" style="left:' + (p.left - 28) + 'px;top:' + (p.top - 56) + 'px">' +
+                    return '<div class="absolute w-14 h-14 rounded-lg overflow-hidden border-2 border-white dark:border-zinc-800 shadow-xl bg-zinc-200 dark:bg-zinc-800 pointer-events-none" style="left:' + (p.left - 28) + 'px;top:' + (p.top - 56) + 'px">' +
                         '<img src="' + safeSrc + '" alt="" class="w-full h-full object-cover" loading="lazy" width="56" height="56" onerror="this.style.display=\'none\'"/></div>';
                 }).join('');
 
                 mapEl.innerHTML =
                     tilesHtml +
                     '<div class="absolute pointer-events-none" style="left:' + (centerLeft - 20) + 'px;top:' + (centerTop - 40) + 'px">' +
-                        '<div class="w-10 h-10 rounded-full border-4 border-blue-600 dark:border-blue-400 bg-white dark:bg-zinc-900 flex items-center justify-center shadow-lg">' +
+                        '<div class="w-10 h-10 rounded-full border-4 border-blue-600 dark:border-blue-400 bg-[var(--bg-input)] flex items-center justify-center shadow-lg">' +
                             '<svg class="w-5 h-5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="currentColor">' +
                                 '<path d="' + PIN_PATH + '"/></svg></div></div>' +
                     pinsHtml +

@@ -25,9 +25,9 @@
     </div>
 
     <!-- Fila de Moderação -->
-    <div class="bg-[var(--bg-card)] dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 rounded-xl shadow-sm overflow-hidden">
-        <div class="px-6 py-5 border-b border-zinc-200 dark:border-zinc-700">
-            <h2 class="font-black text-lg uppercase tracking-tight text-[var(--text-primary)] dark:text-[var(--text-inverse)]">Fila de Moderação</h2>
+    <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden">
+        <div class="px-6 py-5 border-b border-[var(--border-color)]">
+            <h2 class="font-black text-lg uppercase tracking-tight text-[var(--text-primary)]">Fila de Moderação</h2>
         </div>
 
         @if($pendingPosts->isEmpty())

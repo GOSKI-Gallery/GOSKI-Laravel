@@ -2,7 +2,7 @@
 
 @forelse ($comments as $comment)
     <div class="flex gap-3" data-comment-id="{{ $comment['id'] }}">
-        <div class="w-8 h-8 rounded-full overflow-hidden bg-zinc-800 dark:bg-zinc-700 flex-shrink-0">
+        <div class="w-8 h-8 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-800 flex-shrink-0">
             <img src="{{ $comment['users']['profile_photo_url'] ?? '' }}" alt=""
                 class="w-full h-full object-cover"
                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
@@ -13,7 +13,7 @@
         <div class="flex-1 min-w-0">
             <p class="text-sm">
                 <a href="{{ route('profile.show', $comment['users']['id']) }}"
-                    class="font-bold text-[var(--text-primary)] dark:text-[var(--text-inverse)] hover:underline">
+                    class="font-bold text-[var(--text-primary)] hover:underline">
                     {{ $comment['users']['username'] }}
                 </a>
                 <span class="text-[var(--text-secondary)] dark:text-[var(--text-primary)]">{{ $comment['body'] }}</span>

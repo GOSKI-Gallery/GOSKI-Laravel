@@ -10,16 +10,16 @@
     <div id="feed-sentinel" class="h-10"></div>
 @else
     <div class="flex flex-col items-center justify-center py-32 text-center px-6">
-        <div class="w-20 h-20 bg-gray-100 dark:bg-zinc-950 rounded-xl flex items-center justify-center mb-6">
+        <div class="w-20 h-20 bg-[var(--bg-surface)] rounded-xl flex items-center justify-center mb-6">
             <svg class="w-10 h-10 text-[var(--text-muted)] dark:text-[var(--text-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
         </div>
-        <h3 class="text-xl font-black text-[var(--text-primary)] dark:text-[var(--text-inverse)] tracking-tight">Nenhum post cadastrado.</h3>
+        <h3 class="text-xl font-black text-[var(--text-primary)] tracking-tight">Nenhum post cadastrado.</h3>
 
                 <button id="open-modal-btn-empty"
-                    class="mt-8 bg-accent text-[var(--text-inverse)] px-8 py-3 rounded-2xl font-bold shadow-lg dark:shadow-none active:scale-95 transition-all cursor-pointer">
+                    class="mt-8 bg-accent text-[var(--text-on-accent)] px-8 py-3 rounded-2xl font-bold shadow-lg dark:shadow-none active:scale-95 transition-all cursor-pointer">
                     Fazer minha primeira postagem
                 </button>
     </div>
@@ -240,9 +240,9 @@
                 '</svg></button>'
             : '';
         return '<div class="flex gap-3" data-comment-id="' + c.id + '">' +
-            '<div class="w-8 h-8 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-700 flex-shrink-0 flex items-center justify-center">' + avatar + '</div>' +
+            '<div class="w-8 h-8 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-800 flex-shrink-0 flex items-center justify-center">' + avatar + '</div>' +
             '<div class="flex-1 min-w-0">' +
-                '<p class="text-sm"><a href="' + profileUrl + '" class="font-bold text-[var(--text-primary)] dark:text-[var(--text-inverse)] hover:underline">' + username + '</a> ' +
+                '<p class="text-sm"><a href="' + profileUrl + '" class="font-bold text-[var(--text-primary)] hover:underline">' + username + '</a> ' +
                 '<span class="text-[var(--text-secondary)] dark:text-[var(--text-primary)]">' + escapeHtml(c.body) + '</span></p>' +
                 '<p class="text-xs text-[var(--text-muted)] mt-1">' + time + '</p>' +
             '</div>' +
