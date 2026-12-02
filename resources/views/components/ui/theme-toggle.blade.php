@@ -25,35 +25,31 @@ $moonVisible = 'hidden';
 
 @push('scripts')
 <script>
-    if (!window.themeToggleInit) {
-        window.themeToggleInit = true;
+    (function() {
+        var html = document.documentElement;
 
-        document.addEventListener('DOMContentLoaded', function () {
-            const html = document.documentElement;
+        function updateUI(btn) {
+            if (!btn) return;
+            var isDark = html.getAttribute('data-theme') === 'dark';
+            var sunIcon = btn.querySelector('.sun-icon');
+            var moonIcon = btn.querySelector('.moon-icon');
+            if (sunIcon) sunIcon.classList.toggle('hidden', isDark);
+            if (moonIcon) moonIcon.classList.toggle('hidden', !isDark);
+        }
 
-            function updateUI(btn) {
-                if (!btn) return;
-                const isDark = html.getAttribute('data-theme') === 'dark';
-                const sunIcon = btn.querySelector('.sun-icon');
-                const moonIcon = btn.querySelector('.moon-icon');
-                if (sunIcon) sunIcon.classList.toggle('hidden', isDark);
-                if (moonIcon) moonIcon.classList.toggle('hidden', !isDark);
-            }
+        function initToggle(btn) {
+            if (!btn) return;
+            updateUI(btn);
+            btn.addEventListener('click', function () {
+                var isDark = html.getAttribute('data-theme') === 'dark';
+                var newTheme = isDark ? 'light' : 'dark';
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                document.querySelectorAll('[data-theme-toggle]').forEach(updateUI);
+            });
+        }
 
-            function initToggle(btn) {
-                if (!btn) return;
-                updateUI(btn);
-                btn.addEventListener('click', function () {
-                    const isDark = html.getAttribute('data-theme') === 'dark';
-                    const newTheme = isDark ? 'light' : 'dark';
-                    html.setAttribute('data-theme', newTheme);
-                    localStorage.setItem('theme', newTheme);
-                    document.querySelectorAll('[data-theme-toggle]').forEach(updateUI);
-                });
-            }
-
-            document.querySelectorAll('[data-theme-toggle]').forEach(initToggle);
-        });
-    }
+        document.querySelectorAll('[data-theme-toggle]').forEach(initToggle);
+    })();
 </script>
 @endpush
