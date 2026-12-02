@@ -13,12 +13,12 @@
      class="fixed inset-0 z-100 hidden items-center justify-center bg-[var(--bg-overlay)] p-4 backdrop-blur-sm transition-opacity duration-200 {{ $overlayClass }}"
      {{ $closable ? 'data-modal' : '' }}>
 
-    <div class="relative w-full max-w-lg transform overflow-hidden rounded-2xl border border-zinc-800 dark:border-zinc-700 bg-[var(--bg-card)] shadow-2xl transition-all duration-200 {{ $contentClass }}">
+    <div class="relative w-full max-w-lg transform overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] shadow-2xl transition-all duration-200 {{ $contentClass }}">
 
         @if ($title || $showCloseButton)
-            <div class="flex items-center justify-between border-b border-zinc-800 dark:border-zinc-700 bg-[var(--bg-surface)] px-6 py-4">
+            <div class="flex items-center justify-between border-b border-[var(--border-color)] bg-[var(--bg-surface)] px-6 py-4">
                 @if ($title)
-                    <h2 class="text-xl font-bold tracking-tight text-[var(--text-primary)] dark:text-[var(--text-inverse)]">{{ $title }}</h2>
+                    <h2 class="text-xl font-bold tracking-tight text-[var(--text-primary)]">{{ $title }}</h2>
                 @endif
 
                 @if ($showCloseButton)

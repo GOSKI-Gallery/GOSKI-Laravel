@@ -7,19 +7,19 @@
         <path d="M22 36h28v12H22zm4-2v-2a10 10 0 0 1 20 0v2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
         <path d="M32 38v6m0 2v-2" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
     </svg>
-    <h1 class="mt-6 font-black text-7xl tracking-tighter text-[var(--text-primary)] dark:text-[var(--text-inverse)]">502</h1>
+    <h1 class="mt-6 font-black text-7xl tracking-tighter text-[var(--text-primary)]">502</h1>
     <h2 class="mt-2 font-bold text-xl text-[var(--text-secondary)] dark:text-[var(--text-primary)]">Serviço temporariamente indisponível</h2>
     <p class="mt-2 text-sm text-[var(--text-muted)] dark:text-[var(--text-secondary)] text-center max-w-md">
         O servidor está sobrecarregado ou passando por instabilidade. Tente novamente mais tarde.
     </p>
     @auth
         <a href="{{ route('feed') }}"
-           class="mt-8 px-6 py-3 text-xs font-bold uppercase tracking-tight rounded-xl bg-accent text-[var(--text-inverse)] dark:bg-[var(--text-inverse)] dark:text-[var(--text-primary)] hover:opacity-80 transition-all">
+           class="mt-8 px-6 py-3 text-xs font-bold uppercase tracking-tight rounded-xl bg-accent text-[var(--text-on-accent)] hover:opacity-80 transition-all">
             Tentar novamente
         </a>
     @else
         <a href="/"
-           class="mt-8 px-6 py-3 text-xs font-bold uppercase tracking-tight rounded-xl bg-accent text-[var(--text-inverse)] dark:bg-[var(--text-inverse)] dark:text-[var(--text-primary)] hover:opacity-80 transition-all">
+           class="mt-8 px-6 py-3 text-xs font-bold uppercase tracking-tight rounded-xl bg-accent text-[var(--text-on-accent)] hover:opacity-80 transition-all">
             Ir para o início
         </a>
     @endauth

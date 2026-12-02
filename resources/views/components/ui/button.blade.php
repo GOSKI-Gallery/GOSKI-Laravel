@@ -13,12 +13,21 @@
 <?php
 $base = 'rounded-xl font-bold transition-all active:scale-[0.96] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
 
+/*
+ * Tokens de cor vêm de resources/css/app.css.
+ * - `bg-accent` exige o namespace `--color-accent` do Tailwind v4 (sem isso a
+ *   utilitária não é gerada e o botão fica sem fundo).
+ * - `text-[var(--text-on-accent)]` é branco nos dois temas: #ffffff sobre
+ *   #6B2FA0 = 7:1.
+ * - `--text-primary` já alterna entre claro/escuro sozinho; nunca combinar com
+ *   `--text-inverse`, que no tema escuro vale #09090b (preto sobre preto).
+ */
 $variants = [
-    'primary'   => 'bg-accent dark:bg-accent text-[var(--text-inverse)] shadow-lg dark:shadow-none hover:bg-accent-hover dark:hover:bg-accent-hover',
-    'secondary' => 'bg-zinc-100 dark:bg-zinc-950 text-[var(--text-primary)] dark:text-[var(--text-inverse)] hover:bg-zinc-200 dark:hover:bg-zinc-900',
-    'danger'    => 'bg-red-50 dark:bg-red-900/30 border border-red-100 dark:border-red-900 text-red-600 hover:bg-red-100 dark:hover:bg-red-900/50',
-    'ghost'     => 'text-[var(--text-muted)] dark:text-[var(--text-secondary)] hover:bg-zinc-100 dark:hover:bg-zinc-800',
-    'outline'   => 'border border-zinc-200 dark:border-zinc-500 text-[var(--text-primary)] dark:text-[var(--text-inverse)] hover:bg-zinc-50 dark:hover:bg-zinc-900/50',
+    'primary'   => 'bg-accent text-[var(--text-on-accent)] shadow-lg dark:shadow-none hover:bg-accent-hover active:bg-accent-active',
+    'secondary' => 'bg-zinc-100 dark:bg-zinc-900 text-[var(--text-primary)] hover:bg-zinc-200 dark:hover:bg-zinc-800',
+    'danger'    => 'bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-600 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-950/60',
+    'ghost'     => 'text-[var(--text-secondary)] hover:bg-zinc-100 dark:hover:bg-zinc-800',
+    'outline'   => 'border border-zinc-200 dark:border-zinc-500 bg-transparent text-[var(--text-primary)] hover:bg-zinc-50 dark:hover:bg-zinc-800/50',
 ];
 
 $sizes = [

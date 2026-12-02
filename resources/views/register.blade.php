@@ -12,10 +12,10 @@
     <div class="flex justify-center">
         <div class="flex w-full max-w-fit flex-col items-start">
             <div class="flex flex-col items-start justify-center gap-3 py-24">
-                <div class="pb-6 font-black text-6xl text-start leading-[0.9] tracking-tighter text-[var(--text-primary)] dark:text-[var(--text-inverse)]">
+                <div class="pb-6 font-black text-6xl text-start leading-[0.9] tracking-tighter text-[var(--text-primary)]">
                     <h2>Crie sua conta e se</h2>
                     <p>
-                        <span class="text-[#6B2FA0] dark:text-[#8B5CF6] font-black">
+                        <span class="text-[var(--accent-text)] font-black">
                             expresse.
                         </span>
                     </p>
@@ -35,6 +35,8 @@
             </div>
         </div>
     </div>
+
+    @stack('scripts')
 </body>
 
 </html>
