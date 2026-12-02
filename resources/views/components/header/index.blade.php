@@ -27,6 +27,7 @@
                 </button>
 
                 <x-header.menu />
+                <x-ui.theme-toggle id="theme-toggle-header" class="p-2" />
             </div>
         </div>
     </div>
