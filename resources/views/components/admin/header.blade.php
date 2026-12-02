@@ -14,17 +14,27 @@
             </a>
         </div>
 
+        {{--
+            Aba ativa: fundo de card + texto primário + borda, usando apenas
+            tokens. A versão anterior usava `bg-zinc-100` fixo, que no tema
+            escuro produzia um bloco branco com texto claro (ilegível).
+        --}}
+        @php
+            $activeTab = 'text-[var(--text-primary)] bg-[var(--bg-card)] border-[var(--border-color)]';
+            $inactiveTab = 'text-[var(--text-muted)] border-transparent hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)]';
+        @endphp
+
         <nav class="hidden md:flex items-center gap-0.5">
             <a href="{{ route('admin.dashboard') }}" 
-               class="px-4 py-2 text-xs font-bold uppercase tracking-tight {{ $currentRoute === 'admin.dashboard' ? 'text-[var(--text-primary)] bg-zinc-100 dark:bg-zinc-900' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] dark:text-[var(--text-secondary)] dark:hover:text-[var(--text-primary)] hover:bg-zinc-50 dark:hover:bg-zinc-900' }} rounded-xl transition-all">
+               class="px-4 py-2 text-xs font-bold uppercase tracking-tight border {{ $currentRoute === 'admin.dashboard' ? $activeTab : $inactiveTab }} rounded-xl transition-all">
                 Dashboard
             </a>
             <a href="{{ route('admin.users.index') }}" 
-               class="px-4 py-2 text-xs font-bold uppercase tracking-tight {{ str_starts_with($currentRoute, 'admin.users') ? 'text-[var(--text-primary)] bg-zinc-100 dark:bg-zinc-900' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] dark:text-[var(--text-secondary)] dark:hover:text-[var(--text-primary)] hover:bg-zinc-50 dark:hover:bg-zinc-900' }} rounded-xl transition-all">
+               class="px-4 py-2 text-xs font-bold uppercase tracking-tight border {{ str_starts_with($currentRoute, 'admin.users') ? $activeTab : $inactiveTab }} rounded-xl transition-all">
                 Usuários
             </a>
             <a href="{{ route('admin.posts.index') }}" 
-               class="px-4 py-2 text-xs font-bold uppercase tracking-tight {{ str_starts_with($currentRoute, 'admin.posts') ? 'text-[var(--text-primary)] bg-zinc-100 dark:bg-zinc-900' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] dark:text-[var(--text-secondary)] dark:hover:text-[var(--text-primary)] hover:bg-zinc-50 dark:hover:bg-zinc-900' }} rounded-xl transition-all">
+               class="px-4 py-2 text-xs font-bold uppercase tracking-tight border {{ str_starts_with($currentRoute, 'admin.posts') ? $activeTab : $inactiveTab }} rounded-xl transition-all">
                 Posts
             </a>
             <a href="{{ route('feed') }}" target="_blank" rel="noopener"
@@ -34,11 +44,11 @@
         </nav>
 
         <div class="flex items-center gap-2">
-                <x-ui.theme-toggle id="theme-toggle-admin" class="p-2" />
+            <x-ui.theme-toggle id="theme-toggle-admin" class="p-2" />
 
-                <form action="{{ route('logout') }}" method="POST">
+            <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button class="px-4 py-2 text-xs font-bold uppercase tracking-tight text-[var(--text-muted)] dark:text-[var(--text-secondary)] border border-[var(--border-color)] rounded-xl hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)] hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-all">
+                <button class="px-4 py-2 text-xs font-bold uppercase tracking-tight text-[var(--text-muted)] dark:text-[var(--text-secondary)] border border-[var(--border-color)] rounded-xl hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition-all">
                     Sair
                 </button>
             </form>
