@@ -14,7 +14,7 @@
         </div>
     @empty
         <div class="col-span-3 py-4 text-center">
-            <p class="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-tighter">Nenhuma publicação</p>
+            <p class="text-[10px] font-bold text-[var(--text-muted)] dark:text-[var(--text-secondary)] uppercase tracking-tighter">Nenhuma publicação</p>
         </div>
     @endforelse
 </div>

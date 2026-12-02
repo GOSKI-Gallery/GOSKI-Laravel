@@ -16,12 +16,12 @@
                                 width="40"
                                 height="40"
                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                            <svg class="w-5 h-5 text-zinc-400 dark:text-zinc-500 hidden" viewBox="0 0 24 24" fill="none">
+                            <svg class="w-5 h-5 text-[var(--text-muted)] dark:text-[var(--text-secondary)] hidden" viewBox="0 0 24 24" fill="none">
                                 <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
                             </svg>
                         </div>
                         <div class="ml-3">
-                            <p class="text-zinc-900 dark:text-white font-bold text-lg">
+                            <p class="text-[var(--text-primary)] dark:text-[var(--text-inverse)] font-bold text-lg">
                                 {{ $post['users']['username'] }}
                             </p>
                         </div>
@@ -37,7 +37,7 @@
                             <span>{{ $post['location_name'] ?: 'Ver no mapa' }}</span>
                         </button>
                     @endif
-                    <p class="ml-3 text-zinc-400 dark:text-zinc-500 text-xs">
+                    <p class="ml-3 text-[var(--text-muted)] dark:text-[var(--text-secondary)] text-xs">
                         {{ \Carbon\Carbon::parse($post['created_at'])->diffForHumans() }}
                     </p>
                 </div>
@@ -46,7 +46,7 @@
                     <form action="{{ route('user.follow', $post['users']['id']) }}" method="POST" class="follow-form" data-follow-form>
                         @csrf
                         <button type="submit"
-                            class="follow-btn bg-zinc-900 dark:bg-zinc-950 text-white px-6 py-2 rounded-lg text-sm font-bold transition-all active:scale-95 cursor-pointer"
+                            class="follow-btn bg-accent text-[var(--text-inverse)] px-6 py-2 rounded-lg text-sm font-bold transition-all active:scale-95 cursor-pointer"
                             data-user-id="{{ $post['users']['id'] }}"
                             data-following="{{ $post['is_followed_by_user'] ?? false ? '1' : '0' }}">
                             {{ ($post['is_followed_by_user'] ?? false) ? 'Seguindo' : 'Seguir' }}
@@ -65,10 +65,10 @@
 
             <div class="flex items-center justify-between mt-3 px-2">
                 <div class="mt-2">
-                    <p class="text-zinc-800 dark:text-zinc-300 leading-5">
+                    <p class="text-[var(--text-secondary)] dark:text-[var(--text-primary)] leading-5">
                         <a href="{{ route('profile.show', $post['users']['id']) }}"
-                            class="font-bold text-zinc-900 dark:text-white hover:underline">{{ $post['users']['username'] }}</a>
-                        <span class="text-zinc-500 dark:text-zinc-400">{{ $post['description'] }}</span>
+                            class="font-bold text-[var(--text-primary)] dark:text-[var(--text-inverse)] hover:underline">{{ $post['users']['username'] }}</a>
+                        <span class="text-[var(--text-muted)] dark:text-[var(--text-secondary)]">{{ $post['description'] }}</span>
                     </p>
                 </div>
                 <div class="flex items-center gap-1">
@@ -78,10 +78,10 @@
                                 class="like-btn flex items-center gap-2 pr-3 py-2 rounded-xl active:bg-red-50 dark:active:bg-zinc-800 transition-all cursor-pointer"
                                 data-post-id="{{ $post['id'] }}"
                                 data-liked="{{ $post['is_liked_by_user'] ?? false ? '1' : '0' }}">
-                                <svg class="w-6 h-6 transition-all like-icon text-zinc-900 dark:text-zinc-300" viewBox="0 0 24 24" fill="{{ ($post['is_liked_by_user'] ?? false) ? '#dc2626' : 'none' }}">
+                                <svg class="w-6 h-6 transition-all like-icon text-[var(--text-secondary)] dark:text-[var(--text-primary)]" viewBox="0 0 24 24" fill="{{ ($post['is_liked_by_user'] ?? false) ? '#dc2626' : 'none' }}">
                                     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" stroke="{{ ($post['is_liked_by_user'] ?? false) ? 'none' : 'currentColor' }}" stroke-width="2"/>
                                 </svg>
-                                <span class="text-sm font-black {{ ($post['is_liked_by_user'] ?? false) ? 'text-red-600' : 'text-zinc-900 dark:text-zinc-300' }} transition-all like-count">{{ $post['likes_count'] ?? 0 }}</span>
+                                <span class="text-sm font-black {{ ($post['is_liked_by_user'] ?? false) ? 'text-red-600' : 'text-[var(--text-secondary)] dark:text-[var(--text-primary)]' }} transition-all like-count">{{ $post['likes_count'] ?? 0 }}</span>
                             </button>
                     </form>
 
@@ -89,10 +89,10 @@
                         class="comment-btn flex items-center gap-2 pr-3 py-2 rounded-xl active:bg-zinc-100 dark:active:bg-zinc-800 transition-all cursor-pointer"
                         data-post-id="{{ $post['id'] }}"
                         data-open-comments>
-                        <svg class="w-6 h-6 text-zinc-900 dark:text-zinc-300" viewBox="0 0 24 24" fill="currentColor">
+                        <svg class="w-6 h-6 text-[var(--text-secondary)] dark:text-[var(--text-primary)]" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/>
                         </svg>
-                        <span class="text-sm font-black text-zinc-900 dark:text-zinc-300 comment-count">{{ $post['comments_count'] ?? 0 }}</span>
+                        <span class="text-sm font-black text-[var(--text-secondary)] dark:text-[var(--text-primary)] comment-count">{{ $post['comments_count'] ?? 0 }}</span>
                     </button>
                 </div>
             </div>

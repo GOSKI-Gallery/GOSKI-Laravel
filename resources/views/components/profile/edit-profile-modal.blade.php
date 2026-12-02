@@ -7,8 +7,8 @@
         class="w-full max-w-lg transform overflow-hidden rounded-2xl border border-zinc-800 dark:border-zinc-700 bg-[var(--bg-card)] shadow-2xl transition-all">
 
         <div class="flex items-center justify-between bg-[var(--bg-surface)] dark:bg-zinc-950 px-6 py-4">
-            <h2 class="text-xl font-bold tracking-tight text-zinc-500 dark:text-zinc-300">Editar perfil</h2>
-            <button id="close-edit-profile-modal-x" class="cursor-pointer p-1 text-zinc-400 dark:text-zinc-500 transition-colors hover:text-zinc-300 dark:hover:text-zinc-100">
+            <h2 class="text-xl font-bold tracking-tight text-[var(--text-muted)] dark:text-[var(--text-secondary)]">Editar perfil</h2>
+            <button id="close-edit-profile-modal-x" class="cursor-pointer p-1 text-[var(--text-muted)] dark:text-[var(--text-secondary)] transition-colors hover:text-[var(--text-secondary)] dark:hover:text-[var(--text-primary)]">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -32,11 +32,11 @@
 
             <div class="flex items-center justify-end gap-3 pt-2">
                 <button type="button" id="close-edit-profile-modal-btn"
-                    class="cursor-pointer px-6 py-2.5 text-sm font-bold text-zinc-500 dark:text-zinc-400 transition-colors hover:text-zinc-100 dark:hover:text-zinc-300">
+                    class="cursor-pointer px-6 py-2.5 text-sm font-bold text-[var(--text-muted)] dark:text-[var(--text-secondary)] transition-colors hover:text-[var(--text-secondary)] dark:hover:text-[var(--text-primary)]">
                     Cancelar
                 </button>
                 <button type="submit"
-                    class="cursor-pointer rounded-xl bg-zinc-900 px-10 py-2.5 text-sm font-bold text-white shadow-lg shadow-zinc-100 dark:shadow-zinc-900 transition-all hover:bg-black/30 active:scale-95">
+                    class="cursor-pointer rounded-xl bg-accent px-10 py-2.5 text-sm font-bold text-[var(--text-inverse)] shadow-lg dark:shadow-none transition-all hover:bg-accent-hover active:scale-95">
                     Salvar alterações
                 </button>
             </div>

@@ -3,10 +3,10 @@
         
         <div class="p-4 border-b border-gray-50 dark:border-gray-700 flex justify-between items-center bg-[var(--bg-surface)]">
             <div class="flex items-center gap-4">
-                <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100 dark:text-white">Notificações</h2>
+                <h2 class="text-lg font-bold text-[var(--text-primary)] dark:text-[var(--text-inverse)]">Notificações</h2>
                 <button id="mark-as-read-btn" class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline hidden">Marcar todas como lidas</button>
             </div>
-            <button id="close-modal" class="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+            <button id="close-modal" class="text-[var(--text-muted)] dark:text-[var(--text-secondary)] hover:text-[var(--text-secondary)] dark:hover:text-[var(--text-primary)] transition-colors">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
@@ -34,7 +34,7 @@
             const notificationContent = document.getElementById('notification-content');
 
             const loadNotifications = () => {
-                notificationContent.innerHTML = '<div class="text-center text-zinc-400 dark:text-zinc-500 py-4">Carregando...</div>';
+                notificationContent.innerHTML = '<div class="text-center text-[var(--text-muted)] dark:text-[var(--text-secondary)] py-4">Carregando...</div>';
                 
                 fetch('{{ route("notifications.index") }}')
                     .then(response => {
@@ -45,7 +45,7 @@
                         notificationContent.innerHTML = '';
                         
                         if (data.length === 0) {
-                            notificationContent.innerHTML = '<div class="text-center text-zinc-400 dark:text-zinc-500 py-4">Nenhuma notificação</div>';
+                            notificationContent.innerHTML = '<div class="text-center text-[var(--text-muted)] dark:text-[var(--text-secondary)] py-4">Nenhuma notificação</div>';
                             markAsReadBtn.classList.add('hidden');
                             return;
                         }
@@ -82,12 +82,12 @@
                             actionSpan.textContent = ' ' + actionText;
 
                             const textP = document.createElement('p');
-                            textP.className = 'text-sm text-zinc-900 dark:text-zinc-100';
+                            textP.className = 'text-sm text-[var(--text-primary)] dark:text-[var(--text-inverse)]';
                             textP.appendChild(usernameLink);
                             textP.appendChild(actionSpan);
 
                             const timeP = document.createElement('p');
-                            timeP.className = 'text-xs text-gray-500 mt-1';
+                            timeP.className = 'text-xs text-[var(--text-muted)] mt-1';
                             timeP.textContent = notification.created_at_for_humans || '';
 
                             const textDiv = document.createElement('div');
@@ -96,7 +96,7 @@
                             textDiv.appendChild(timeP);
 
                             const closeBtn = document.createElement('button');
-                            closeBtn.className = 'delete-notification-btn opacity-0 group-hover:opacity-100 p-1 text-gray-400 hover:text-red-500 absolute top-3 right-8 transition-opacity';
+                            closeBtn.className = 'delete-notification-btn opacity-0 group-hover:opacity-100 p-1 text-[var(--text-muted)] hover:text-red-500 absolute top-3 right-8 transition-opacity';
                             closeBtn.setAttribute('data-id', notification.id);
                             closeBtn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>';
 

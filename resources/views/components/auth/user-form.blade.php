@@ -30,13 +30,13 @@
             <div class="{{ isset($user['profile_photo_url']) ? 'hidden' : '' }} p-4 text-center transition-transform group-hover:scale-105"
                 id="upload-placeholder-edit">
                 <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-700 shadow-sm">
-                    <svg class="h-7 w-7 text-zinc-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="h-7 w-7 text-[var(--text-primary)] dark:text-[var(--text-inverse)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                             d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                 </div>
-                <p class="text-sm font-semibold text-zinc-600 dark:text-zinc-400">Clique para alterar foto</p>
-                <p class="mt-1 text-[11px] uppercase tracking-tighter text-zinc-400 dark:text-zinc-500">PNG, JPG ou GIF até 10MB</p>
+                <p class="text-sm font-semibold text-[var(--text-secondary)] dark:text-[var(--text-primary)]">Clique para alterar foto</p>
+                <p class="mt-1 text-[11px] uppercase tracking-tighter text-[var(--text-muted)] dark:text-[var(--text-secondary)]">PNG, JPG ou GIF até 10MB</p>
             </div>
 
             <input type="file" name="profile_photo_url" id="image_url_edit"

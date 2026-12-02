@@ -34,16 +34,16 @@
                  height="24"
                  onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%239ca3af%22%3E%3Cpath d=%22M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z%22/%3E%3C/svg%3E'">
             <div class="flex-1 min-w-0">
-                <p class="font-black text-[10px] uppercase tracking-tight text-zinc-900 dark:text-white truncate">{{ $post->users->username }}</p>
-                <p class="text-[9px] text-zinc-400 dark:text-zinc-500 font-bold">{{ $post->created_at->format('d/m/Y H:i') }}</p>
+                <p class="font-black text-[10px] uppercase tracking-tight text-[var(--text-primary)] dark:text-[var(--text-inverse)] truncate">{{ $post->users->username }}</p>
+                <p class="text-[9px] text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold">{{ $post->created_at->format('d/m/Y H:i') }}</p>
             </div>
         </div>
 
         @if ($post->description)
-            <p class="text-[10px] text-zinc-500 dark:text-zinc-400 line-clamp-2 mb-2">{{ $post->description }}</p>
+            <p class="text-[10px] text-[var(--text-muted)] dark:text-[var(--text-secondary)] line-clamp-2 mb-2">{{ $post->description }}</p>
         @endif
 
-        <div class="flex items-center gap-1 text-[9px] text-zinc-400 dark:text-zinc-500 font-bold mb-2">
+        <div class="flex items-center gap-1 text-[9px] text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold mb-2">
             <span>{{ $post->likes_count ?? 0 }} curtidas</span>
             <span>·</span>
             <span class="uppercase tracking-tight">{{ $post->moderation_status }}</span>

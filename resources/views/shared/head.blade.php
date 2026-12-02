@@ -16,11 +16,22 @@
     @vite('resources/css/app.css')
     <script>
         (function() {
-            const stored = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var stored = localStorage.getItem('theme');
+            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
             if (stored !== 'light') {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
+            // Sincroniza quando a preferência do sistema muda
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+                if (localStorage.getItem('theme') === null) {
+                    if (e.matches) {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                    } else {
+                        document.documentElement.removeAttribute('data-theme');
+                        document.documentElement.setAttribute('data-theme', 'light');
+                    }
+                }
+            });
         })();
     </script>
 </head>

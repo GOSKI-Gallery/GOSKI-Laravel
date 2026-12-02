@@ -9,7 +9,7 @@
 
 <?php
 $hasSrc = !empty($src);
-$fallbackSvg = '<svg class="w-full h-full text-zinc-400 dark:text-zinc-500" viewBox="0 0 24 24" fill="none">
+$fallbackSvg = '<svg class="w-full h-full text-[var(--text-muted)] dark:text-[var(--text-secondary)]" viewBox="0 0 24 24" fill="none">
     <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
 </svg>';
 ?>
@@ -28,7 +28,7 @@ $fallbackSvg = '<svg class="w-full h-full text-zinc-400 dark:text-zinc-500" view
     @endif
 
     @if ($hasSrc)
-        <svg class="{{ $fallbackSize }} text-zinc-400 dark:text-zinc-500 absolute inset-0 flex items-center justify-center hidden" viewBox="0 0 24 24" fill="none">
+        <svg class="{{ $fallbackSize }} text-[var(--text-muted)] dark:text-[var(--text-secondary)] absolute inset-0 flex items-center justify-center hidden" viewBox="0 0 24 24" fill="none">
             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
         </svg>
     @endif

@@ -37,13 +37,15 @@ export default defineConfig({
     {
       name: 'chromium-tablet-768',
       use: {
-        ...devices['iPad (gen 7)'],
+        ...devices['Desktop Chrome'],
+        viewport: { width: 768, height: 1024 },
       },
     },
     {
       name: 'chromium-mobile-390',
       use: {
-        ...devices['iPhone 14'],
+        ...devices['Desktop Chrome'],
+        viewport: { width: 390, height: 844 },
       },
     },
   ],
