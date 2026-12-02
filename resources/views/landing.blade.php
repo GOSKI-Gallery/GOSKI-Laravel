@@ -48,8 +48,8 @@
                     </h2>
                     <div class="grid md:grid-cols-3 gap-8">
                         <div class="text-center">
-                            <div class="w-16 h-16 rounded-2xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mx-auto mb-4">
-                                <svg class="w-8 h-8 text-zinc-600 dark:text-zinc-300" viewBox="0 0 24 24" fill="none">
+                            <div class="w-16 h-16 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-[#6B2FA0] dark:text-[#8B5CF6]" viewBox="0 0 24 24" fill="none">
                                     <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </div>
@@ -59,8 +59,8 @@
                             </p>
                         </div>
                         <div class="text-center">
-                            <div class="w-16 h-16 rounded-2xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mx-auto mb-4">
-                                <svg class="w-8 h-8 text-zinc-600 dark:text-zinc-300" viewBox="0 0 24 24" fill="none">
+                            <div class="w-16 h-16 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-[#6B2FA0] dark:text-[#8B5CF6]" viewBox="0 0 24 24" fill="none">
                                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                     <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
                                     <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -72,8 +72,8 @@
                             </p>
                         </div>
                         <div class="text-center">
-                            <div class="w-16 h-16 rounded-2xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mx-auto mb-4">
-                                <svg class="w-8 h-8 text-zinc-600 dark:text-zinc-300" viewBox="0 0 24 24" fill="none">
+                            <div class="w-16 h-16 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-[#6B2FA0] dark:text-[#8B5CF6]" viewBox="0 0 24 24" fill="none">
                                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                     <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
