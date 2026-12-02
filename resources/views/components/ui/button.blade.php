@@ -14,11 +14,11 @@
 $base = 'rounded-xl font-bold transition-all active:scale-[0.96] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
 
 $variants = [
-    'primary'   => 'bg-accent dark:bg-accent text-white shadow-lg dark:shadow-none hover:bg-accent-hover dark:hover:bg-accent-hover',
-    'secondary' => 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white hover:bg-zinc-200 dark:hover:bg-zinc-700',
+    'primary'   => 'bg-accent dark:bg-accent text-[var(--text-inverse)] shadow-lg dark:shadow-none hover:bg-accent-hover dark:hover:bg-accent-hover',
+    'secondary' => 'bg-zinc-100 dark:bg-zinc-950 text-[var(--text-primary)] dark:text-[var(--text-inverse)] hover:bg-zinc-200 dark:hover:bg-zinc-900',
     'danger'    => 'bg-red-50 dark:bg-red-900/30 border border-red-100 dark:border-red-900 text-red-600 hover:bg-red-100 dark:hover:bg-red-900/50',
-    'ghost'     => 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800',
-    'outline'   => 'border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white hover:bg-zinc-50 dark:hover:bg-zinc-900/50',
+    'ghost'     => 'text-[var(--text-muted)] dark:text-[var(--text-secondary)] hover:bg-zinc-100 dark:hover:bg-zinc-800',
+    'outline'   => 'border border-zinc-200 dark:border-zinc-500 text-[var(--text-primary)] dark:text-[var(--text-inverse)] hover:bg-zinc-50 dark:hover:bg-zinc-900/50',
 ];
 
 $sizes = [

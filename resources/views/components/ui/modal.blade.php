@@ -18,12 +18,12 @@
         @if ($title || $showCloseButton)
             <div class="flex items-center justify-between border-b border-zinc-800 dark:border-zinc-700 bg-[var(--bg-surface)] px-6 py-4">
                 @if ($title)
-                    <h2 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">{{ $title }}</h2>
+                    <h2 class="text-xl font-bold tracking-tight text-[var(--text-primary)] dark:text-[var(--text-inverse)]">{{ $title }}</h2>
                 @endif
 
                 @if ($showCloseButton)
                     <button id="close-{{ $id }}"
-                            class="cursor-pointer p-1 text-zinc-400 dark:text-zinc-500 transition-colors hover:text-zinc-300 dark:hover:text-zinc-100"
+                            class="cursor-pointer p-1 text-[var(--text-muted)] dark:text-[var(--text-secondary)] transition-colors hover:text-[var(--text-secondary)] dark:hover:text-[var(--text-primary)]"
                             aria-label="{{ $closeLabel }}">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
