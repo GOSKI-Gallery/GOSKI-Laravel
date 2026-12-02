@@ -5,9 +5,9 @@
         class="w-full max-w-2xl transform overflow-hidden rounded-2xl border border-zinc-800 dark:border-zinc-700 bg-[var(--bg-card)] shadow-2xl transition-all">
 
         <div class="flex items-center justify-between border-b border-zinc-800 dark:border-zinc-700 bg-[var(--bg-surface)] px-6 py-4">
-            <h2 class="text-sm font-black uppercase tracking-tight text-zinc-900 dark:text-white">Localização</h2>
+            <h2 class="text-sm font-black uppercase tracking-tight text-[var(--text-primary)] dark:text-[var(--text-inverse)]">Localização</h2>
             <button type="button" id="location-modal-close"
-                class="cursor-pointer p-1 text-zinc-400 dark:text-zinc-500 transition-colors hover:text-zinc-600 dark:hover:text-zinc-300">
+                class="cursor-pointer p-1 text-[var(--text-muted)] dark:text-[var(--text-secondary)] transition-colors hover:text-[var(--text-secondary)] dark:hover:text-[var(--text-primary)]">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -16,7 +16,7 @@
 
         <div class="bg-[var(--bg-surface)] p-4">
             <div id="location-map" class="relative w-full aspect-square overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800">
-                <p id="location-map-state" class="text-sm text-zinc-400 dark:text-zinc-500 text-center py-20">Carregando mapa...</p>
+                <p id="location-map-state" class="text-sm text-[var(--text-muted)] dark:text-[var(--text-secondary)] text-center py-20">Carregando mapa...</p>
             </div>
 
             <div id="location-map-footer"
@@ -122,7 +122,7 @@
                             '<svg class="w-5 h-5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="currentColor">' +
                                 '<path d="' + PIN_PATH + '"/></svg></div></div>' +
                     pinsHtml +
-                    '<div class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-white/80 dark:bg-zinc-900/70 text-[10px] leading-tight text-zinc-700 dark:text-zinc-300 pointer-events-none">' +
+                    '<div class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-white/80 dark:bg-zinc-900/70 text-[10px] leading-tight text-[var(--text-secondary)] dark:text-[var(--text-primary)] pointer-events-none">' +
                         escapeHtml(map.attribution) +
                     '</div>';
 
