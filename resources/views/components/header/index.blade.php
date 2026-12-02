@@ -1,4 +1,4 @@
-<header class="top-0 z-50 sticky bg-[var(--bg-card)] border-b border-[var(--border-color)]">
+<header class="top-0 z-50 sticky bg-[var(--bg-header)] border-b border-[var(--border-color)]">
     <div class="mx-auto px-4 max-w-6xl">
         <div class="flex justify-between items-center h-16"> 
             
@@ -15,19 +15,19 @@
             
             <div class="flex items-center gap-6">
                 <button id="open-modal-btn" class="hover:opacity-60 transition-all cursor-pointer">
-                    <svg class="w-7 h-7 text-[#18181b] dark:text-white" viewBox="0 0 24 24" fill="none">
+                    <svg class="w-7 h-7 text-[var(--text-primary)]" viewBox="0 0 24 24" fill="none">
                         <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/>
                     </svg>
                 </button>
 
                 <button id="notification-btn" class="hover:opacity-60 transition-all cursor-pointer">
-                    <svg class="w-7 h-7 text-[#18181b] dark:text-white" viewBox="0 0 24 24" fill="none">
+                    <svg class="w-7 h-7 text-[var(--text-primary)]" viewBox="0 0 24 24" fill="none">
                         <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/>
                     </svg>
                 </button>
 
+                {{-- O toggle de tema vive no dropdown do menu (x-header.menu). --}}
                 <x-header.menu />
-                <x-ui.theme-toggle id="theme-toggle-header" class="p-2" />
             </div>
         </div>
     </div>
