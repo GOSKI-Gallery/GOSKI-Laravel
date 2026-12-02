@@ -16,7 +16,9 @@
 
 <?php
 $oldValue = old($name) ?? $value;
-$hasError = $error !== null;
+// $errors->first() devolve string vazia quando nao ha erro: sem esta checagem
+// o campo nascia com borda e mensagem de erro vermelhas.
+$hasError = $error !== null && $error !== '';
 $isTextarea = $type === 'textarea';
 ?>
 
