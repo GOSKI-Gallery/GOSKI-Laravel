@@ -12,11 +12,11 @@
             <img class="w-full h-full object-cover {{ $avatarUrl ? '' : 'hidden' }}"
                 src="{{ $avatarUrl }}" alt="ProfilePicture"
                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <svg class="w-4 h-4 text-zinc-400 dark:text-zinc-500 hidden" viewBox="0 0 24 24" fill="none">
+            <svg class="w-4 h-4 text-[var(--text-muted)] dark:text-[var(--text-secondary)] hidden" viewBox="0 0 24 24" fill="none">
                 <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
             </svg>
         </div>
-        <svg viewBox="0 0 20 20" class="w-4 h-4 text-zinc-900 dark:text-white">
+        <svg viewBox="0 0 20 20" class="w-4 h-4 text-[var(--text-primary)] dark:text-[var(--text-inverse)]">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" fill="currentColor"/>
         </svg>
     </button>
@@ -25,17 +25,17 @@
         <div class="py-1">
             @if(isset(Auth::user()->role) && Auth::user()->role === 'admin')
                 <a href="/admin"
-                    class="flex items-center justify-between focus:bg-zinc-100 dark:focus:bg-zinc-800 px-5 py-3 focus:outline-hidden text-zinc-700 dark:text-zinc-300 focus:text-zinc-900 dark:focus:text-white">
-                    <span class="text-sm font-bold text-zinc-900 dark:text-white">Dashboard</span>
-                    <svg class="w-5 h-5 text-zinc-400 dark:text-zinc-500" viewBox="0 0 24 24" fill="none">
+                    class="flex items-center justify-between focus:bg-zinc-100 dark:focus:bg-zinc-800 px-5 py-3 focus:outline-hidden text-[var(--text-secondary)] dark:text-[var(--text-primary)] focus:text-zinc-900 dark:focus:text-white">
+                    <span class="text-sm font-bold text-[var(--text-primary)] dark:text-[var(--text-inverse)]">Dashboard</span>
+                    <svg class="w-5 h-5 text-[var(--text-muted)] dark:text-[var(--text-secondary)]" viewBox="0 0 24 24" fill="none">
                         <path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" fill="currentColor"/>
                     </svg>
                 </a>
             @else
                 <a href="/profile"
-                    class="flex items-center justify-between focus:bg-zinc-100 dark:focus:bg-zinc-800 px-5 py-3 focus:outline-hidden text-zinc-700 dark:text-zinc-300 focus:text-zinc-900 dark:focus:text-white">
-                    <span class="text-sm font-bold text-zinc-900 dark:text-white">Meu perfil</span>
-                    <svg class="w-5 h-5 text-zinc-500 dark:text-zinc-400" viewBox="0 0 24 24" fill="none">
+                    class="flex items-center justify-between focus:bg-zinc-100 dark:focus:bg-zinc-800 px-5 py-3 focus:outline-hidden text-[var(--text-secondary)] dark:text-[var(--text-primary)] focus:text-zinc-900 dark:focus:text-white">
+                    <span class="text-sm font-bold text-[var(--text-primary)] dark:text-[var(--text-inverse)]">Meu perfil</span>
+                    <svg class="w-5 h-5 text-[var(--text-muted)] dark:text-[var(--text-secondary)]" viewBox="0 0 24 24" fill="none">
                         <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
                     </svg>
                 </a>

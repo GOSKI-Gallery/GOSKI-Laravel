@@ -26,13 +26,13 @@
                 <div id="upload-placeholder"
                      class="p-4 text-center transition-transform group-hover:scale-105">
                     <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-xl bg-white dark:bg-zinc-900 shadow-sm">
-                        <svg class="h-7 w-7 text-zinc-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="h-7 w-7 text-[var(--text-primary)] dark:text-[var(--text-inverse)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                 d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
                     </div>
-                    <p class="text-sm font-semibold text-zinc-600 dark:text-zinc-400">Clique ou arraste o arquivo</p>
-                    <p class="mt-1 text-[11px] uppercase tracking-tighter text-zinc-400 dark:text-zinc-500">PNG, JPG ou GIF até 10MB</p>
+                    <p class="text-sm font-semibold text-[var(--text-muted)] dark:text-[var(--text-secondary)]">Clique ou arraste o arquivo</p>
+                    <p class="mt-1 text-[11px] uppercase tracking-tighter text-[var(--text-muted)] dark:text-[var(--text-secondary)]">PNG, JPG ou GIF até 10MB</p>
                 </div>
 
                 <input type="file" name="image_url" id="image_url"
@@ -47,13 +47,13 @@
 
         <div class="mb-6">
             <button type="button" id="add-location-btn"
-                class="flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-[var(--bg-card)] px-4 py-2.5 text-sm font-bold text-zinc-700 dark:text-zinc-300 transition-all hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 active:scale-95">
+                class="flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-[var(--bg-card)] px-4 py-2.5 text-sm font-bold text-[var(--text-secondary)] dark:text-[var(--text-primary)] transition-all hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 active:scale-95">
                 <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
                 </svg>
                 <span id="add-location-label">Adicionar localização</span>
             </button>
-            <p id="location-status" class="mt-2 text-xs font-semibold text-zinc-400 dark:text-zinc-500"></p>
+            <p id="location-status" class="mt-2 text-xs font-semibold text-[var(--text-muted)] dark:text-[var(--text-secondary)]"></p>
             <input type="hidden" name="latitude" id="location-latitude">
             <input type="hidden" name="longitude" id="location-longitude">
             <input type="hidden" name="location_name" id="location-name">
