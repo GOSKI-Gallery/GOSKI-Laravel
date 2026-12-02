@@ -14,68 +14,53 @@
     --radius-xl: 1rem;
     --radius-2xl: 1.5rem;
 
-    /* Zinc palette (base) */
-    --zinc-50: #fafafa;
-    --zinc-100: #f4f4f5;
-    --zinc-200: #e4e4e7;
-    --zinc-300: #d4d4d8;
-    --zinc-400: #a1a1aa;
-    --zinc-500: #71717a;
-    --zinc-600: #52525b;
-    --zinc-700: #3f3f46;
-    --zinc-800: #27272a;
-    --zinc-900: #18181b;
-    --zinc-950: #09090b;
-
-    /* Accent: purple/blue #6B2FA0 family */
-    --accent: #6B2FA0;
-    --accent-hover: #5a2688;
-    --accent-active: #4c1e70;
-    --accent-light: rgba(107, 47, 160, 0.1);
-    --accent-lighter: rgba(107, 47, 160, 0.05);
+    /*
+     * Accent: purple/blue #6B2FA0 family.
+     *
+     * The namespace MUST be `--color-*`. Tailwind v4 only generates color
+     * utilities (`bg-accent`, `text-accent`, `border-accent`,
+     * `hover:bg-accent-hover`, ...) for tokens declared under `--color-*`.
+     * Declaring a bare `--accent` creates no utility at all, which silently
+     * leaves every accent surface transparent.
+     *
+     * The zinc palette is intentionally not redeclared here: Tailwind v4's
+     * built-in zinc already matches the hex values of DESIGN_SYSTEM.md.
+     */
+    --color-accent: #6B2FA0;
+    --color-accent-hover: #5a2688;
+    --color-accent-active: #4c1e70;
+    --color-accent-light: rgba(107, 47, 160, 0.1);
+    --color-accent-lighter: rgba(107, 47, 160, 0.05);
 }
 
+/* Dark mode is driven by data-theme on <html>, never by prefers-color-scheme. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @layer base {
-    :root {
-        /* Dark mode by default */
-        --bg-body: #09090b;
-        --bg-surface: #09090b;
-        --bg-card: #09090b;
-        --bg-header: #09090b;
-        --bg-input: #09090b;
-        --bg-overlay: rgba(0, 0, 0, 0.8);
-
-        --text-primary: #fafafa;
-        --text-secondary: #e4e4e7;
-        --text-muted: #a1a1aa;
-        --text-inverse: #09090b;
-
-        --border-color: #27272a;
-        --border-focus: #6B2FA0;
-
-        --bg-accent: #6B2FA0;
-        --bg-accent-hover: #5a2688;
-        --bg-accent-light: rgba(107, 47, 160, 0.1);
-    }
-
-    html:not([data-theme]) {
+    /*
+     * Dark is the default when no preference is stored. The <head> script always
+     * writes data-theme, so [data-theme="light"] below is the only override and
+     * there is never a hybrid state (dark vars + disabled dark: variants).
+     */
+    :root,
+    [data-theme='dark'] {
         color-scheme: dark;
-    }
 
-    [data-theme="dark"] {
         --bg-body: #09090b;
-        --bg-surface: #09090b;
-        --bg-card: #09090b;
-        --bg-header: #09090b;
-        --bg-input: #09090b;
+        --bg-surface: #101013;
+        --bg-card: #18181b;
+        --bg-header: #0c0c0f;
+        --bg-input: #18181b;
         --bg-overlay: rgba(0, 0, 0, 0.8);
 
         --text-primary: #fafafa;
         --text-secondary: #e4e4e7;
         --text-muted: #a1a1aa;
         --text-inverse: #09090b;
+        /* Text over an accent surface. Constant across themes: #ffffff on #6B2FA0 = 7:1. */
+        --text-on-accent: #ffffff;
+        /* Accent used as text. Lighter tint of the same hue so it stays readable on dark. */
+        --accent-text: #b08bd9;
 
         --border-color: #27272a;
         --border-focus: #6B2FA0;
@@ -85,7 +70,9 @@
         --bg-accent-light: rgba(107, 47, 160, 0.1);
     }
 
-    [data-theme="light"] {
+    [data-theme='light'] {
+        color-scheme: light;
+
         --bg-body: #fafafa;
         --bg-surface: #ffffff;
         --bg-card: #ffffff;
@@ -97,6 +84,8 @@
         --text-secondary: #27272a;
         --text-muted: #52525b;
         --text-inverse: #ffffff;
+        --text-on-accent: #ffffff;
+        --accent-text: #6B2FA0;
 
         --border-color: #e4e4e7;
         --border-focus: #6B2FA0;
