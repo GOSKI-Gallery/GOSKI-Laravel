@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -20,8 +19,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if (request()->isSecure()) {
-            URL::forceScheme('https');
-        }
+        // URLs relativas são geradas por route() para evitar encoding de aspas (%22)
+        // em proxies/WAFs que quebram os redirecionamentos dos botões da landing page.
     }
 }

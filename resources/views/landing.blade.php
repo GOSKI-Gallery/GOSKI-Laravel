@@ -91,7 +91,7 @@
             </section>
 
             <!-- Screen 3: CTA secundária, dealt moment (photo-led placeholder) -->
-            <section class="py-24 px-4 bg-zinc-950 dark:bg-zinc-950">
+            <section class="py-24 px-4 bg-[var(--bg-surface)]">
                 <div class="max-w-3xl mx-auto text-center">
                     <h2 class="text-3xl font-bold text-zinc-900 dark:text-zinc-100 mb-6">
                         Pronto para começar?
