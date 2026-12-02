@@ -16,21 +16,64 @@
     @vite('resources/css/app.css')
     <script>
         (function() {
-            var stored = localStorage.getItem('theme');
-            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (stored !== 'light') {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-            // Sincroniza quando a preferência do sistema muda
-            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-                if (localStorage.getItem('theme') === null) {
-                    if (e.matches) {
-                        document.documentElement.setAttribute('data-theme', 'dark');
-                    } else {
-                        document.documentElement.removeAttribute('data-theme');
-                        document.documentElement.setAttribute('data-theme', 'light');
-                    }
+            var root = document.documentElement;
+            var STORAGE_KEY = 'theme';
+
+            function getStoredTheme() {
+                try {
+                    var value = localStorage.getItem(STORAGE_KEY);
+                    return value === 'light' || value === 'dark' ? value : null;
+                } catch (e) {
+                    return null;
                 }
+            }
+
+            function storeTheme(theme) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, theme);
+                } catch (e) {
+                    /* Modo privado / storage bloqueado: o tema continua funcionando na sessão. */
+                }
+            }
+
+            function syncToggles(theme) {
+                var isDark = theme === 'dark';
+                var label = isDark ? 'Ativar tema claro' : 'Ativar tema escuro';
+                document.querySelectorAll('[data-theme-toggle]').forEach(function(btn) {
+                    btn.setAttribute('aria-label', label);
+                    btn.setAttribute('title', label);
+                });
+            }
+
+            function applyTheme(theme) {
+                // data-theme precisa existir sempre: sem ele o CSS fica híbrido
+                // (variáveis escuras com as variantes dark: desligadas).
+                root.setAttribute('data-theme', theme);
+                syncToggles(theme);
+            }
+
+            // Dark é o padrão quando não há preferência armazenada.
+            applyTheme(getStoredTheme() || 'dark');
+
+            // Acompanha a preferência do sistema apenas enquanto o usuário não escolher um tema.
+            window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(e) {
+                if (!getStoredTheme()) {
+                    applyTheme(e.matches ? 'light' : 'dark');
+                }
+            });
+
+            // Toggle único e global: qualquer elemento com data-theme-toggle alterna o tema.
+            document.addEventListener('click', function(e) {
+                var btn = e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
+                if (!btn) return;
+
+                var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                storeTheme(next);
+                applyTheme(next);
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                syncToggles(root.getAttribute('data-theme') || 'dark');
             });
         })();
     </script>
