@@ -15,23 +15,23 @@
 
     <div class="p-5">
         <a href="{{ route('admin.users.detail', $user->id) }}" class="block">
-            <h3 class="font-black text-zinc-900 dark:text-white text-sm uppercase tracking-tight hover:underline">
+            <h3 class="font-black text-[var(--text-primary)] dark:text-[var(--text-inverse)] text-sm uppercase tracking-tight hover:underline">
                 {{ $user->username }}
             </h3>
         </a>
 
         <div class="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
             <div>
-                <p class="text-zinc-400 dark:text-zinc-500 font-bold">Seguidores</p>
-                <p class="text-zinc-900 dark:text-white font-black mt-1">{{ $user->followers_count ?? 0 }}</p>
+                <p class="text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold">Seguidores</p>
+                <p class="text-[var(--text-primary)] dark:text-[var(--text-inverse)] font-black mt-1">{{ $user->followers_count ?? 0 }}</p>
             </div>
             <div>
-                <p class="text-zinc-400 dark:text-zinc-500 font-bold">Seguindo</p>
-                <p class="text-zinc-900 dark:text-white font-black mt-1">{{ $user->following_count ?? 0 }}</p>
+                <p class="text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold">Seguindo</p>
+                <p class="text-[var(--text-primary)] dark:text-[var(--text-inverse)] font-black mt-1">{{ $user->following_count ?? 0 }}</p>
             </div>
             <div>
-                <p class="text-zinc-400 dark:text-zinc-500 font-bold">Posts</p>
-                <p class="text-zinc-900 dark:text-white font-black mt-1">{{ $user->posts_count ?? 0 }}</p>
+                <p class="text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold">Posts</p>
+                <p class="text-[var(--text-primary)] dark:text-[var(--text-inverse)] font-black mt-1">{{ $user->posts_count ?? 0 }}</p>
             </div>
         </div>
     </div>

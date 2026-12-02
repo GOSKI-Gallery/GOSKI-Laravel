@@ -6,7 +6,7 @@
 
 @section('content')
 <div class="w-full max-w-4xl">
-    <a href="{{ route('admin.posts.index') }}" class="text-xs font-bold uppercase tracking-tight text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 mb-6 inline-block">
+    <a href="{{ route('admin.posts.index') }}" class="text-xs font-bold uppercase tracking-tight text-[var(--text-muted)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-inverse)] mb-6 inline-block">
         ← Voltar
     </a>
 
@@ -35,16 +35,16 @@
                              onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%239ca3af%22%3E%3Cpath d=%22M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z%22/%3E%3C/svg%3E'">
                     </a>
                     <div>
-                        <a href="{{ route('admin.users.detail', $post->users->id) }}" class="font-black text-sm uppercase tracking-tight text-gray-900 dark:text-white hover:underline">
+                        <a href="{{ route('admin.users.detail', $post->users->id) }}" class="font-black text-sm uppercase tracking-tight text-[var(--text-primary)] dark:text-[var(--text-inverse)] hover:underline">
                             {{ $post->users->username }}
                         </a>
-                        <p class="text-xs text-gray-400 dark:text-gray-500 font-bold mt-1">{{ $post->created_at ? $post->created_at->format('d/m/Y H:i') : '' }}</p>
+                        <p class="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold mt-1">{{ $post->created_at ? $post->created_at->format('d/m/Y H:i') : '' }}</p>
                     </div>
                 </div>
 
                 <!-- Descrição -->
                 @if ($post->description)
-                    <p class="text-gray-700 dark:text-gray-300 mt-6">{{ $post->description }}</p>
+                    <p class="text-[var(--text-secondary)] dark:text-[var(--text-primary)] mt-6">{{ $post->description }}</p>
                 @endif
             </div>
         </div>
@@ -53,26 +53,26 @@
         <div class="space-y-6">
             <!-- Métricas -->
             <div class="bg-white dark:bg-zinc-950 border border-gray-100 dark:border-gray-700 rounded-xl shadow-sm p-6">
-                <p class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-4">Métricas</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] dark:text-[var(--text-secondary)] mb-4">Métricas</p>
                 <div class="space-y-3">
                     <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-gray-700">
-                        <p class="text-xs text-gray-500 dark:text-gray-400 font-bold">Curtidas</p>
-                        <p class="text-lg font-black text-gray-900 dark:text-white">{{ $post->likes_count ?? 0 }}</p>
+                        <p class="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold">Curtidas</p>
+                        <p class="text-lg font-black text-[var(--text-primary)] dark:text-[var(--text-inverse)]">{{ $post->likes_count ?? 0 }}</p>
                     </div>
                     <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-gray-700">
-                        <p class="text-xs text-gray-500 dark:text-gray-400 font-bold">Status Mod.</p>
-                        <p class="text-xs font-black uppercase tracking-tight text-gray-900 dark:text-white">{{ $post->moderation_status }}</p>
+                        <p class="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold">Status Mod.</p>
+                        <p class="text-xs font-black uppercase tracking-tight text-[var(--text-primary)] dark:text-[var(--text-inverse)]">{{ $post->moderation_status }}</p>
                     </div>
                     <div class="flex items-center justify-between">
-                        <p class="text-xs text-gray-500 dark:text-gray-400 font-bold">NSFW</p>
-                        <p class="text-xs text-gray-500 dark:text-gray-400 font-bold">{{ $post->is_nsfw ? '⚠️ Sim' : '✓ Não' }}</p>
+                        <p class="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold">NSFW</p>
+                        <p class="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold">{{ $post->is_nsfw ? '⚠️ Sim' : '✓ Não' }}</p>
                     </div>
                 </div>
             </div>
 
             <!-- Ações -->
             <div class="bg-white dark:bg-zinc-950 border border-gray-100 dark:border-gray-700 rounded-xl shadow-sm p-6">
-                <p class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-4">Ações</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] dark:text-[var(--text-secondary)] mb-4">Ações</p>
                 <div class="space-y-2">
                     @if ($post->moderation_status === 'POSSIBLE')
                         <form action="{{ route('admin.posts.approve', $post->id) }}" method="POST">
@@ -95,8 +95,8 @@
 
             <!-- Post ID -->
             <div class="bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-gray-700 rounded-xl p-4">
-                <p class="text-xs text-gray-400 dark:text-gray-500 font-bold">Post ID</p>
-                <p class="text-gray-900 dark:text-gray-300 font-mono text-xs mt-2 break-all">{{ $post->id }}</p>
+                <p class="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold">Post ID</p>
+                <p class="text-[var(--text-secondary)] dark:text-[var(--text-primary)] font-mono text-xs mt-2 break-all">{{ $post->id }}</p>
             </div>
         </div>
     </div>

@@ -24,17 +24,17 @@
                      onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%239ca3af%22%3E%3Cpath d=%22M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z%22/%3E%3C/svg%3E'">
             </a>
             <a href="{{ route('admin.users.detail', $post->users->id) }}" class="flex-1 min-w-0">
-                <p class="text-xs font-black uppercase tracking-tight text-zinc-900 dark:text-white truncate hover:underline">
+                <p class="text-xs font-black uppercase tracking-tight text-[var(--text-primary)] dark:text-[var(--text-inverse)] truncate hover:underline">
                     {{ $post->users->username }}
                 </p>
             </a>
         </div>
 
         @if ($post->description)
-            <p class="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-2 mb-3">{{ $post->description }}</p>
+            <p class="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] line-clamp-2 mb-3">{{ $post->description }}</p>
         @endif
 
-        <div class="flex items-center justify-between text-xs text-zinc-400 dark:text-zinc-500 font-bold mb-4">
+        <div class="flex items-center justify-between text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold mb-4">
             <span>{{ $post->created_at ? $post->created_at->format('d/m/Y H:i') : '' }}</span>
             <span>{{ $post->likes_count ?? 0 }} curtidas</span>
         </div>
