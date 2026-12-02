@@ -29,36 +29,4 @@
     </div>
 </header>
 
-@push('scripts')
-<script>
-    if (!window.themeToggleAuthLoaded) {
-        window.themeToggleAuthLoaded = true;
 
-        document.addEventListener('DOMContentLoaded', function () {
-            const toggleBtn = document.getElementById('theme-toggle-auth');
-            if (!toggleBtn) return;
-
-            const html = document.documentElement;
-            const sunIcon = toggleBtn.querySelector('.sun-icon');
-            const moonIcon = toggleBtn.querySelector('.moon-icon');
-
-            function updateUI() {
-                const isDark = html.getAttribute('data-theme') === 'dark';
-                // Sol visível no tema claro, lua visível no tema escuro
-                if (sunIcon) sunIcon.classList.toggle('hidden', isDark);
-                if (moonIcon) moonIcon.classList.toggle('hidden', !isDark);
-            }
-
-            updateUI();
-
-            toggleBtn.addEventListener('click', function () {
-                const isDark = html.getAttribute('data-theme') === 'dark';
-                const newTheme = isDark ? 'light' : 'dark';
-                html.setAttribute('data-theme', newTheme);
-                localStorage.setItem('theme', newTheme);
-                updateUI();
-            });
-        });
-    }
-</script>
-@endpush

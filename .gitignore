@@ -27,3 +27,5 @@ Thumbs.db
 .env.dusk
 /tests/Browser/screenshots
 /tests/Browser/console
+/test-results/
+/tests/visual/**/*-snapshots/
