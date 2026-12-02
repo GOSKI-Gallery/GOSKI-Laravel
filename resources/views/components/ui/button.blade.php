@@ -14,7 +14,7 @@
 $base = 'rounded-xl font-bold transition-all active:scale-[0.96] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
 
 $variants = [
-    'primary'   => 'bg-zinc-900 dark:bg-zinc-950 text-white shadow-lg shadow-zinc-200 dark:shadow-none hover:bg-zinc-600 hover:shadow-zinc-100',
+    'primary'   => 'bg-accent dark:bg-accent text-white shadow-lg dark:shadow-none hover:bg-accent-hover dark:hover:bg-accent-hover',
     'secondary' => 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white hover:bg-zinc-200 dark:hover:bg-zinc-700',
     'danger'    => 'bg-red-50 dark:bg-red-900/30 border border-red-100 dark:border-red-900 text-red-600 hover:bg-red-100 dark:hover:bg-red-900/50',
     'ghost'     => 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800',
@@ -30,22 +30,29 @@ $sizes = [
 $variantClasses = $variants[$variant] ?? $variants['primary'];
 $sizeClasses = $sizes[$size] ?? $sizes['md'];
 
-$tag = $href ? 'a' : 'button';
+// Sanitize href: remove todas as variantes de aspas para evitar URLs quebradas com aspas.
+$cleanHref = $href !== null ? str_replace(['"', "'", '&quot;', '&apos;', '&#39;', '&#34;', '&#x27;', '&#x22;'], '', $href) : null;
 
-$hrefAttr = $href ? 'href="' . e(str_replace(['"', "'", '&quot;', '&apos;'], '', $href)) . '"' : '';
-$typeAttr = !$href ? 'type="' . e(str_replace(['"', "'", '&quot;', '&apos;'], '', $type)) . '"' : '';
+// Qualquer href não vazio após limpeza é tratado como link (<a>).
+$isValidHref = $cleanHref !== null && $cleanHref !== '';
+
+$tag = $isValidHref ? 'a' : 'button';
+
+$hrefAttr = $isValidHref ? 'href="' . $cleanHref . '"' : '';
+$typeAttr = !$isValidHref ? 'type="' . e($type, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5) . '"' : '';
 
 $disabledAttr = $disabled ? 'disabled' : '';
 $loadingAttr = $loading ? 'disabled' : '';
-$idAttr = $id ? 'id="' . e(str_replace(['"', "'", '&quot;', '&apos;'], '', $id)) . '"' : '';
+$idAttr = $id ? 'id="' . $id . '"' : '';
 ?>
 
 <{{ $tag }}
-    {{ $hrefAttr }}
-    {{ $typeAttr }}
-    {{ $disabledAttr }}
-    {{ $loadingAttr }}
-    {{ $idAttr }}
+    {!! $attributes !!}
+    {!! $hrefAttr !!}
+    {!! $typeAttr !!}
+    {!! $disabledAttr !!}
+    {!! $loadingAttr !!}
+    {!! $idAttr !!}
     class="{{ $base }} {{ $variantClasses }} {{ $sizeClasses }} {{ $class }}">
     @if ($loading)
         <svg class="animate-spin h-4 w-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
