@@ -23,16 +23,20 @@
                         Uma rede social para criar, conectar e compartilhar o que importa de verdade, sem ruído.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-3 justify-center w-full">
+                        {{--
+                            Hierarquia de acao: "Entrar" e o destaque (preenchido em
+                            roxo, com sombra) e "Cadastre-se" fica como outline.
+                        --}}
                         <x-ui.button
                             href="{{ route('register.form') }}"
-                            variant="primary"
+                            variant="outline"
                             size="lg"
                             class="w-full sm:w-auto">
                             Cadastre-se
                         </x-ui.button>
                         <x-ui.button
                             href="{{ route('login') }}"
-                            variant="outline"
+                            variant="primary"
                             size="lg"
                             class="w-full sm:w-auto">
                             Entrar
