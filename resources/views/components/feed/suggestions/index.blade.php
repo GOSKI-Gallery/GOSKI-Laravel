@@ -27,7 +27,7 @@
             <form action="{{ route('user.follow', $suggested->id) }}" method="POST" class="follow-form" data-follow-form>
                 @csrf
                 <button type="submit"
-                    class="follow-btn bg-accent text-[var(--text-on-accent)] px-6 py-2 rounded-lg font-black text-[10px] uppercase tracking-tighter transition-all active:scale-95 cursor-pointer shadow-sm"
+                    class="follow-btn bg-accent text-[color:var(--text-on-accent,#ffffff)] px-6 py-2 rounded-lg font-black text-[10px] uppercase tracking-tighter transition-all active:scale-95 cursor-pointer shadow-button"
                     data-user-id="{{ $suggested->id }}"
                     data-following="0">
                     Seguir

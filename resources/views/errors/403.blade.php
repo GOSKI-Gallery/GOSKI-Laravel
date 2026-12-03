@@ -12,12 +12,12 @@
     </p>
     @auth
         <a href="{{ route('feed') }}"
-           class="mt-8 px-6 py-3 text-xs font-bold uppercase tracking-tight rounded-xl bg-accent text-[var(--text-on-accent)] hover:opacity-80 transition-all">
+           class="mt-8 px-6 py-3 text-xs font-bold uppercase tracking-tight rounded-xl bg-accent text-[color:var(--text-on-accent,#ffffff)] hover:opacity-80 transition-all">
             Ir para o feed
         </a>
     @else
         <a href="/"
-           class="mt-8 px-6 py-3 text-xs font-bold uppercase tracking-tight rounded-xl bg-accent text-[var(--text-on-accent)] hover:opacity-80 transition-all">
+           class="mt-8 px-6 py-3 text-xs font-bold uppercase tracking-tight rounded-xl bg-accent text-[color:var(--text-on-accent,#ffffff)] hover:opacity-80 transition-all">
             Fazer login
         </a>
     @endauth

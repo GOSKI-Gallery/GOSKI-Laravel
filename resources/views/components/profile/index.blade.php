@@ -39,7 +39,7 @@
                             method="POST">
                             @csrf
                             <button type="submit"
-                                class="bg-accent text-[var(--text-on-accent)] px-5 py-1.5 rounded-lg text-xs font-black transition-all active:scale-95 cursor-pointer uppercase tracking-tighter shadow-sm">
+                                class="bg-accent text-[color:var(--text-on-accent,#ffffff)] px-5 py-1.5 rounded-lg text-xs font-black transition-all active:scale-95 cursor-pointer uppercase tracking-tighter shadow-button">
                                 {{ $isFollowed ? 'Seguindo' : 'Seguir' }}
                             </button>
                         </form>

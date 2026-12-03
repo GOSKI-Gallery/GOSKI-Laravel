@@ -46,7 +46,7 @@
                     <form action="{{ route('user.follow', $post['users']['id']) }}" method="POST" class="follow-form" data-follow-form>
                         @csrf
                         <button type="submit"
-                            class="follow-btn bg-accent text-[var(--text-on-accent)] px-6 py-2 rounded-lg text-sm font-bold transition-all active:scale-95 cursor-pointer"
+                            class="follow-btn bg-accent text-[color:var(--text-on-accent,#ffffff)] px-6 py-2 rounded-lg text-sm font-bold transition-all active:scale-95 cursor-pointer"
                             data-user-id="{{ $post['users']['id'] }}"
                             data-following="{{ $post['is_followed_by_user'] ?? false ? '1' : '0' }}">
                             {{ ($post['is_followed_by_user'] ?? false) ? 'Seguindo' : 'Seguir' }}

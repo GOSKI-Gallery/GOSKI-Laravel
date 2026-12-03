@@ -27,7 +27,7 @@
             type="submit"
             variant="primary"
             size="md"
-            class="mt-2 w-full shadow-lg shadow-zinc-200 dark:shadow-none hover:shadow-zinc-100">
+            class="mt-2 w-full">
             Entrar
         </x-ui.button>
     </form>
