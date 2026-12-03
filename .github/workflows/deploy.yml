@@ -37,10 +37,13 @@ jobs:
             git pull origin main
             COMPOSE="docker compose -f docker-compose.yml -f docker-compose.override.yml"
             $COMPOSE build
+            # --force-recreate: garante que os containers sejam recriados com a
+            # imagem recém-construída. Sem isso o Compose pode reaproveitar o
+            # container antigo e o novo bundle de assets nunca entra em vigor.
             # --no-build: build já feito acima; garante que up use a imagem recém-construída
             # app primeiro para evitar race no volume app_build; nginx depende de app saudável
-            $COMPOSE up -d --no-build app
-            $COMPOSE up -d --no-build --remove-orphans nginx worker
+            $COMPOSE up -d --no-build --force-recreate app
+            $COMPOSE up -d --no-build --force-recreate --remove-orphans nginx worker
             echo "→ Aguardando serviços..."
             sleep 10
             $COMPOSE ps
@@ -56,4 +59,22 @@ jobs:
               fi
               sleep 5
             done
+
+            # Gate do bundle de assets: o volume app_build persiste entre deploys,
+            # então é preciso confirmar que o CSS servido é o do build atual.
+            # Sem esta checagem, um bundle desatualizado sobe silenciosamente e
+            # quebra tokens de tema (texto preto, botão sem fundo, cards chapados).
+            echo "→ Verificando bundle de assets..."
+            CSS_PATH=$($COMPOSE exec -T nginx sh -lc 'wget -qO- http://127.0.0.1/ | grep -oE "/build/assets/app-[A-Za-z0-9_-]+\\.css" | head -1')
+            if [ -z "$CSS_PATH" ]; then
+              echo "✗ Não foi possível localizar o bundle CSS servido"
+              exit 1
+            fi
+            if ! $COMPOSE exec -T nginx sh -lc "wget -qO- 'http://127.0.0.1${CSS_PATH}' | grep -q -- '--color-accent'"; then
+              echo "✗ Bundle CSS servido está desatualizado (${CSS_PATH}): token --color-accent ausente"
+              echo "  O volume app_build provavelmente não foi sincronizado."
+              exit 1
+            fi
+            echo "✓ Bundle CSS em dia (${CSS_PATH})"
+
             docker system prune -f

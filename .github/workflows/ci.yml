@@ -48,6 +48,31 @@ jobs:
           docker compose -f docker-compose.yml up -d --no-build app
           docker compose -f docker-compose.yml up -d --no-build worker
 
+      - name: Verify assets are re-synced on container restart
+        run: |
+          # O volume `app_build` é nomeado e persiste entre deploys. Se o
+          # entrypoint não ressincronizar o bundle a cada boot, o segundo
+          # deploy continua servindo o CSS do primeiro — foi o que quebrou a
+          # production após a PR #158 (texto preto, botão sem fundo).
+          #
+          # Este step reproduz o cenário: marca o volume, recria o container
+          # e exige que o bundle atual esteja lá.
+          docker compose -f docker-compose.yml exec -T app sh -lc 'echo "/* stale marker */" > public/build/assets/stale-marker.css'
+          # --wait: so executa a checagem depois que o container ficar saudavel
+          # (o entrypoint sincroniza o volume antes de iniciar o php-fpm).
+          docker compose -f docker-compose.yml up -d --no-build --force-recreate --wait app
+          docker compose -f docker-compose.yml exec -T app sh -lc '
+            if [ -f public/build/assets/stale-marker.css ]; then
+              echo "FAIL: o volume app_build nao foi ressincronizado (marker sobreviveu ao restart)"
+              exit 1
+            fi
+            if ! grep -q -- "--color-accent" public/build/assets/*.css; then
+              echo "FAIL: o bundle sincronizado nao contem o token --color-accent"
+              exit 1
+            fi
+            echo "PASS: bundle de assets ressincronizado no restart do container"
+          '
+
       - name: Install dev dependencies
         run: docker compose -f docker-compose.yml exec -T app composer install --no-interaction --prefer-dist --no-progress
 
