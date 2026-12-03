@@ -41,7 +41,8 @@
                 </a>
             @endif
 
-            <x-ui.theme-toggle id="theme-toggle-menu" class="w-full" />
+            {{-- Item de menu com o texto da acao: "Tema claro" / "Tema escuro". --}}
+            <x-ui.theme-toggle id="theme-toggle-menu" show-label class="w-full" />
 
             <form action="/logout" method="POST">
                 @csrf

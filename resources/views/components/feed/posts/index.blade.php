@@ -19,7 +19,7 @@
         <h3 class="text-xl font-black text-[var(--text-primary)] tracking-tight">Nenhum post cadastrado.</h3>
 
                 <button id="open-modal-btn-empty"
-                    class="mt-8 bg-accent text-[var(--text-on-accent)] px-8 py-3 rounded-2xl font-bold shadow-lg dark:shadow-none active:scale-95 transition-all cursor-pointer">
+                    class="mt-8 bg-accent text-[color:var(--text-on-accent,#ffffff)] px-8 py-3 rounded-2xl font-bold shadow-button active:scale-95 transition-all cursor-pointer">
                     Fazer minha primeira postagem
                 </button>
     </div>

@@ -151,6 +151,30 @@ async function auditContrast(page: import('@playwright/test').Page): Promise<Con
   });
 }
 
+/**
+ * Detecta se um `box-shadow` computado tem alguma camada realmente visivel.
+ *
+ * O Tailwind v4 compoe `shadow-none` como varias camadas `rgba(0, 0, 0, 0)` —
+ * ou seja, o valor computado NAO e a string "none". E preciso inspecionar o
+ * alpha de cada camada.
+ */
+function hasVisibleShadow(boxShadow: string): boolean {
+  if (!boxShadow || boxShadow === 'none') return false;
+
+  const colors = boxShadow.match(/rgba?\([^)]*\)/g) ?? [];
+
+  return colors.some((color) => {
+    const alphaMatch = color.match(/rgba?\([^,]+,[^,]+,[^,]+(?:,\s*([\d.]+))?\)/);
+    if (!alphaMatch) return false;
+
+    // Formato moderno: rgb(255 255 255 / 0.12)
+    const modern = color.match(/\/\s*([\d.]+)\s*\)/);
+    const alpha = modern ? Number.parseFloat(modern[1]) : Number.parseFloat(alphaMatch[1] ?? '1');
+
+    return Number.isFinite(alpha) && alpha > 0.05;
+  });
+}
+
 test.describe('Contraste por tema', () => {
   for (const target of PAGES) {
     for (const theme of THEMES) {
@@ -180,7 +204,8 @@ test.describe('Contraste por tema', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
 
-    const primary = page.locator('section.hero a[href*="register"]');
+    // O botao preenchido do hero e o unico com a classe bg-accent.
+    const primary = page.locator('section.hero a.bg-accent');
     await expect(primary).toBeVisible();
 
     const styles = await primary.evaluate((element) => {
@@ -191,6 +216,44 @@ test.describe('Contraste por tema', () => {
     // bg-accent precisa gerar CSS no Tailwind v4 (namespace --color-accent).
     expect(styles.background).not.toBe('rgba(0, 0, 0, 0)');
     expect(styles.color).toBe('rgb(255, 255, 255)');
+  });
+
+  for (const theme of THEMES) {
+    test(`o botao primario tem sombra visivel no tema ${theme}`, async ({ page }) => {
+      await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
+      await page.goto('/');
+      await page.waitForLoadState('networkidle');
+
+      const shadow = await page
+        .locator('section.hero a.bg-accent')
+        .evaluate((element) => getComputedStyle(element).boxShadow);
+
+      // No tema escuro a sombra preta sobre #09090b seria invisivel: por isso
+      // o token --shadow-button usa um halo claro.
+      expect(hasVisibleShadow(shadow)).toBe(true);
+    });
+  }
+
+  test('o texto do botao permanece branco mesmo sem o token --text-on-accent', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+
+    // Simula um bundle CSS desatualizado em producao (o token nao existe):
+    // o var() precisa ter fallback, senao o texto cai no `color` herdado.
+    //
+    // O color-scheme e forcado para light de proposito: assim o padrao do
+    // user-agent para `color` e PRETO. Sem o fallback no var() o botao
+    // herdaria preto e o teste falharia.
+    await page.addStyleTag({
+      content: ':root { --text-on-accent: initial !important; color-scheme: light !important; }',
+    });
+
+    const color = await page
+      .locator('section.hero a.bg-accent')
+      .evaluate((element) => getComputedStyle(element).color);
+
+    expect(color).toBe('rgb(255, 255, 255)');
   });
 
   test('o icone do toggle indica a acao, nao o estado', async ({ page }) => {

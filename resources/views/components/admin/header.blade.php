@@ -20,7 +20,7 @@
             escuro produzia um bloco branco com texto claro (ilegível).
         --}}
         @php
-            $activeTab = 'text-[var(--text-primary)] bg-[var(--bg-card)] border-[var(--border-color)]';
+            $activeTab = 'text-[var(--text-primary)] bg-[var(--bg-card)] border-[var(--border-card)]';
             $inactiveTab = 'text-[var(--text-muted)] border-transparent hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)]';
         @endphp
 

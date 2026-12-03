@@ -12,7 +12,7 @@
                 class="flex-1 px-3 py-2 rounded-lg bg-[var(--bg-input)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] border border-[var(--border-color)] focus:border-accent focus:ring-2 focus:ring-accent/20 text-sm"
                 required>
             <button type="submit"
-                class="px-4 py-2 bg-accent text-[var(--text-on-accent)] rounded-lg text-sm font-bold cursor-pointer disabled:opacity-50 active:scale-95 transition-transform"
+                class="px-4 py-2 bg-accent text-[color:var(--text-on-accent,#ffffff)] rounded-lg text-sm font-bold cursor-pointer disabled:opacity-50 active:scale-95 transition-transform"
                 disabled>
                 Enviar
             </button>

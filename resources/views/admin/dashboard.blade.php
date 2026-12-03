@@ -25,7 +25,7 @@
     </div>
 
     <!-- Fila de Moderação -->
-    <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden">
+    <div class="bg-[var(--bg-card)] border border-[var(--border-card)] rounded-xl shadow-sm overflow-hidden">
         <div class="px-6 py-5 border-b border-[var(--border-color)]">
             <h2 class="font-black text-lg uppercase tracking-tight text-[var(--text-primary)]">Fila de Moderação</h2>
         </div>

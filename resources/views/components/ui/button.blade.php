@@ -17,13 +17,18 @@ $base = 'rounded-xl font-bold transition-all active:scale-[0.96] cursor-pointer 
  * Tokens de cor vêm de resources/css/app.css.
  * - `bg-accent` exige o namespace `--color-accent` do Tailwind v4 (sem isso a
  *   utilitária não é gerada e o botão fica sem fundo).
- * - `text-[var(--text-on-accent)]` é branco nos dois temas: #ffffff sobre
- *   #6B2FA0 = 7:1.
+ * - `text-[color:var(--text-on-accent,#ffffff)]` é branco nos dois temas:
+ *   #ffffff sobre #6B2FA0 = 7:1. O fallback `#ffffff` é uma rede de
+ *   segurança: se o bundle CSS em produção estiver desatualizado e a
+ *   variável não existir, o `color` cai no valor herdado (preto) e o botão
+ *   fica invisível sobre o fundo escuro.
  * - `--text-primary` já alterna entre claro/escuro sozinho; nunca combinar com
  *   `--text-inverse`, que no tema escuro vale #09090b (preto sobre preto).
+ * - `shadow-button` usa o token `--shadow-button`: no tema escuro a sombra
+ *   preta sobre #09090b seria invisível, então usamos um halo claro.
  */
 $variants = [
-    'primary'   => 'bg-accent text-[var(--text-on-accent)] shadow-lg dark:shadow-none hover:bg-accent-hover active:bg-accent-active',
+    'primary'   => 'bg-accent text-[color:var(--text-on-accent,#ffffff)] shadow-button hover:bg-accent-hover active:bg-accent-active',
     'secondary' => 'bg-zinc-100 dark:bg-zinc-900 text-[var(--text-primary)] hover:bg-zinc-200 dark:hover:bg-zinc-800',
     'danger'    => 'bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-600 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-950/60',
     'ghost'     => 'text-[var(--text-secondary)] hover:bg-zinc-100 dark:hover:bg-zinc-800',

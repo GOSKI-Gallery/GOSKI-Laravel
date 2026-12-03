@@ -65,6 +65,20 @@
         --border-color: #27272a;
         --border-focus: #6B2FA0;
 
+        /*
+         * Borda de card: separada de --border-color porque a global
+         * (#27272a) desaparece sobre o card do tema escuro (#18181b).
+         * Um branco a 10% devolve a separacao real sem exagero.
+         */
+        --border-card: rgb(255 255 255 / 0.1);
+
+        /*
+         * Sombra de botao: sombra preta sobre #09090b seria invisivel, entao
+         * o tema escuro usa um halo claro. No tema claro a sombra e a
+         * tradicional (preto com baixa opacidade).
+         */
+        --shadow-button: 0 10px 15px -3px rgb(255 255 255 / 0.12), 0 4px 6px -4px rgb(255 255 255 / 0.08);
+
         --bg-accent: #6B2FA0;
         --bg-accent-hover: #5a2688;
         --bg-accent-light: rgba(107, 47, 160, 0.1);
@@ -90,8 +104,29 @@
         --border-color: #e4e4e7;
         --border-focus: #6B2FA0;
 
+        /*
+         * Borda de card no tema claro: precisa ser mais sutil que a global
+         * (#e4e4e7 sobre #ffffff), que ficava agressiva demais.
+         */
+        --border-card: rgb(9 9 11 / 0.08);
+
+        --shadow-button: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+
         --bg-accent: #6B2FA0;
         --bg-accent-hover: #5a2688;
         --bg-accent-light: rgba(107, 47, 160, 0.1);
+    }
+}
+
+@layer components {
+    /*
+     * Sombra de botao sensivel ao tema (token --shadow-button).
+     *
+     * Fica em @layer components para que qualquer utilitaria `shadow-*` do
+     * Tailwind (utilities layer) ainda possa sobrescrever em um estado
+     * especifico, como hover.
+     */
+    .shadow-button {
+        box-shadow: var(--shadow-button);
     }
 }

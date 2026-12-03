@@ -1,6 +1,6 @@
 @props(['user'])
 
-<div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl overflow-hidden shadow-sm transition-all hover:shadow-md group">
+<div class="bg-[var(--bg-card)] border border-[var(--border-card)] rounded-xl overflow-hidden shadow-sm transition-all hover:shadow-md group">
     <a href="{{ route('admin.users.detail', $user->id) }}" class="block">
         <div class="aspect-square bg-zinc-100 dark:bg-zinc-900 overflow-hidden">
             <img src="{{ $user->profile_photo_url ?? '' }}"

@@ -36,7 +36,7 @@
                     Cancelar
                 </button>
                 <button type="submit"
-                    class="cursor-pointer rounded-xl bg-accent px-10 py-2.5 text-sm font-bold text-[var(--text-on-accent)] shadow-lg dark:shadow-none transition-all hover:bg-accent-hover active:scale-95">
+                    class="cursor-pointer rounded-xl bg-accent px-10 py-2.5 text-sm font-bold text-[color:var(--text-on-accent,#ffffff)] shadow-button transition-all hover:bg-accent-hover active:scale-95">
                     Salvar alterações
                 </button>
             </div>

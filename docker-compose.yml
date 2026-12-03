@@ -40,6 +40,9 @@ services:
       REDIS_PORT: ${REDIS_PORT:-6379}
       REDIS_PASSWORD: ${REDIS_PASSWORD:-}
       REDIS_CLIENT: ${REDIS_CLIENT:-phpredis}
+      # Somente o app sincroniza o volume app_build; o worker monta o mesmo
+      # volume e usa o que o app ja sincronizou (evita race entre os dois).
+      SYNC_BUILD_ASSETS: 'true'
 
   nginx:
     image: nginx:alpine
