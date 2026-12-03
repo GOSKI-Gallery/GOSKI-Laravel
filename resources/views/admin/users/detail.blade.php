@@ -12,7 +12,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Foto e Info Principal -->
-        <div class="md:col-span-2 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden">
+        <div class="md:col-span-2 bg-[var(--bg-card)] border border-[var(--border-card)] rounded-xl shadow-sm overflow-hidden">
             <div class="aspect-square bg-[var(--bg-surface)]">
                 <img src="{{ $user->profile_photo_url ?? '' }}" 
                      alt="{{ $user->username }}"
@@ -27,15 +27,15 @@
                 <p class="text-sm text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold mt-1">{{ $user->email }}</p>
 
                 <div class="grid grid-cols-3 gap-3 mt-6">
-                    <div class="bg-[var(--bg-surface)] p-4 rounded-lg border border-[var(--border-color)] text-center">
+                    <div class="bg-[var(--bg-surface)] p-4 rounded-lg border border-[var(--border-card)] text-center">
                         <p class="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold">Posts</p>
                         <p class="text-2xl font-black text-[var(--text-primary)] mt-1">{{ $user->posts_count ?? 0 }}</p>
                     </div>
-                    <div class="bg-[var(--bg-surface)] p-4 rounded-lg border border-[var(--border-color)] text-center">
+                    <div class="bg-[var(--bg-surface)] p-4 rounded-lg border border-[var(--border-card)] text-center">
                         <p class="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold">Seguidores</p>
                         <p class="text-2xl font-black text-[var(--text-primary)] mt-1">{{ $user->followers_count ?? 0 }}</p>
                     </div>
-                    <div class="bg-[var(--bg-surface)] p-4 rounded-lg border border-[var(--border-color)] text-center">
+                    <div class="bg-[var(--bg-surface)] p-4 rounded-lg border border-[var(--border-card)] text-center">
                         <p class="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold">Seguindo</p>
                         <p class="text-2xl font-black text-[var(--text-primary)] mt-1">{{ $user->following_count ?? 0 }}</p>
                     </div>
@@ -45,7 +45,7 @@
 
         <!-- Ações e Info Adicional -->
         <div class="space-y-6">
-            <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm p-6">
+            <div class="bg-[var(--bg-card)] border border-[var(--border-card)] rounded-xl shadow-sm p-6">
                 <p class="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] dark:text-[var(--text-secondary)] mb-4">Ações</p>
                 <form action="{{ route('admin.users.remove', $user->id) }}" method="GET" class="w-full">
                     <button class="w-full py-3 text-xs font-black uppercase tracking-tight text-red-600 bg-red-50 dark:bg-red-900/30 border border-red-100 dark:border-red-900 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-xl transition-colors">
@@ -54,7 +54,7 @@
                 </form>
             </div>
 
-            <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm p-6">
+            <div class="bg-[var(--bg-card)] border border-[var(--border-card)] rounded-xl shadow-sm p-6">
                 <p class="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] dark:text-[var(--text-secondary)] mb-3">Informações</p>
                 <div class="space-y-3 text-sm">
                     <div>

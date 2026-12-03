@@ -4,7 +4,7 @@
     $isNSFW = $post->is_nsfw || $post->moderation_status === 'POSSIBLE';
 @endphp
 
-<div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl overflow-hidden shadow-sm transition-all hover:shadow-md group">
+<div class="bg-[var(--bg-card)] border border-[var(--border-card)] rounded-xl overflow-hidden shadow-sm transition-all hover:shadow-md group">
     <div class="relative aspect-square bg-zinc-100 dark:bg-zinc-900 overflow-hidden">
         @if ($isNSFW)
             <div id="nsfw-overlay-{{ $post->id }}" class="absolute inset-0 bg-black/40 backdrop-blur-lg z-10 flex items-center justify-center">

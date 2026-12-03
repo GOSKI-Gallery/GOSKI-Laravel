@@ -12,7 +12,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Imagem e Conteúdo -->
-        <div class="lg:col-span-2 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden">
+        <div class="lg:col-span-2 bg-[var(--bg-card)] border border-[var(--border-card)] rounded-xl shadow-sm overflow-hidden">
             <div class="aspect-square bg-[var(--bg-surface)]">
                 <img src="{{ $post->image_url }}" 
                      alt=""
@@ -52,7 +52,7 @@
         <!-- Informações e Ações -->
         <div class="space-y-6">
             <!-- Métricas -->
-            <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm p-6">
+            <div class="bg-[var(--bg-card)] border border-[var(--border-card)] rounded-xl shadow-sm p-6">
                 <p class="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] dark:text-[var(--text-secondary)] mb-4">Métricas</p>
                 <div class="space-y-3">
                     <div class="flex items-center justify-between pb-3 border-b border-[var(--border-color)]">
@@ -71,7 +71,7 @@
             </div>
 
             <!-- Ações -->
-            <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm p-6">
+            <div class="bg-[var(--bg-card)] border border-[var(--border-card)] rounded-xl shadow-sm p-6">
                 <p class="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] dark:text-[var(--text-secondary)] mb-4">Ações</p>
                 <div class="space-y-2">
                     @if ($post->moderation_status === 'POSSIBLE')
@@ -94,7 +94,7 @@
             </div>
 
             <!-- Post ID -->
-            <div class="bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-xl p-4">
+            <div class="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-xl p-4">
                 <p class="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-bold">Post ID</p>
                 <p class="text-[var(--text-secondary)] dark:text-[var(--text-primary)] font-mono text-xs mt-2 break-all">{{ $post->id }}</p>
             </div>

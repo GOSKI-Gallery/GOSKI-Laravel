@@ -1,7 +1,7 @@
 @props(['title', 'value', 'href' => null, 'icon' => null])
 
 @if ($href)
-    <a href="{{ $href }}" class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl p-6 transition-all hover:shadow-md hover:border-zinc-300 dark:hover:border-zinc-600 cursor-pointer group">
+    <a href="{{ $href }}" class="bg-[var(--bg-card)] border border-[var(--border-card)] rounded-xl p-6 transition-all hover:shadow-md hover:border-zinc-300 dark:hover:border-zinc-600 cursor-pointer group">
         <div class="flex items-center justify-between">
             <div>
                 <p class="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] dark:text-[var(--text-secondary)]">{{ $title }}</p>
@@ -15,7 +15,7 @@
         </div>
     </a>
 @else
-    <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl p-6">
+    <div class="bg-[var(--bg-card)] border border-[var(--border-card)] rounded-xl p-6">
         <div class="flex items-center justify-between">
             <div>
                 <p class="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] dark:text-[var(--text-secondary)]">{{ $title }}</p>

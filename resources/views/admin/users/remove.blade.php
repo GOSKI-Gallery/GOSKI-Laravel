@@ -8,12 +8,12 @@
 <div class="w-full max-w-md">
     <a href="{{ route('admin.users.index') }}" class="text-xs font-bold uppercase tracking-tight text-[var(--text-muted)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)] mb-6 inline-block">&larr; Voltar</a>
 
-    <div class="bg-[var(--bg-card)] rounded-xl shadow-sm p-6 border border-[var(--border-color)]">
+    <div class="bg-[var(--bg-card)] rounded-xl shadow-sm p-6 border border-[var(--border-card)]">
         <h2 class="text-xl font-black uppercase tracking-tight text-red-600 mb-3">Deletar Usuário</h2>
 
         <p class="text-sm text-[var(--text-secondary)] dark:text-[var(--text-primary)] mb-4 font-bold">Esta ação é irreversível. Para confirmar, digite o username do usuário abaixo.</p>
 
-        <div class="mb-4 p-4 bg-[var(--bg-surface)] rounded-lg border border-[var(--border-color)]">
+        <div class="mb-4 p-4 bg-[var(--bg-surface)] rounded-lg border border-[var(--border-card)]">
             <p class="text-[var(--text-primary)] font-black uppercase tracking-tight">{{ $user->username }}</p>
             <p class="text-[var(--text-muted)] dark:text-[var(--text-secondary)] text-sm font-bold mt-1">{{ $user->email }}</p>
         </div>
